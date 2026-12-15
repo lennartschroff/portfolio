@@ -120,11 +120,11 @@ nav ul a.cta:hover{background:var(--or);color:#fff;filter:brightness(1.08)}
 .map .sat-n circle.bk{fill:var(--or);stroke:none}
 .map .sat-n text{font:500 10.5px var(--mono);fill:#fff;pointer-events:none}
 .map .sat-n .v{font:700 14px var(--sans);letter-spacing:-.02em}
-.map .g{transition:opacity .35s}
+.map .g{transition:opacity .7s}
 .map.focus .g{opacity:.28}
 .map.focus .g.on{opacity:1}
 .map.focus .g.on .sat-n circle{fill:rgba(255,255,255,.32)}
-.map .float{animation:bob 5s ease-in-out infinite alternate}
+.map .float{animation:bob 9s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translate(0,-4px)}}
 .map-cap{min-height:5.8em;margin-top:6px;font-size:15px;line-height:1.4;opacity:.95}
 .map-cap b{font-weight:600}
@@ -789,7 +789,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   if (lw && !reduce && lw.animate) {
     const words = ['decided.', 'built.', 'shaped.', 'written.'];
     let wi = 0;
-    const box = lw.parentElement;
+    const box = lw.parentElement, wrap = box.parentElement;
+    // reserve the width of the longest word so nothing reflows
+    const fixW = () => {
+      const keep = lw.textContent; let mx = 0;
+      words.forEach(w => { lw.textContent = w; mx = Math.max(mx, lw.getBoundingClientRect().width); });
+      lw.textContent = keep; wrap.style.minWidth = Math.ceil(mx) + 'px';
+    };
+    fixW(); addEventListener('resize', fixW);
     setTimeout(() => setInterval(() => {
       box.animate([{ transform: 'none' }, { transform: 'translateY(-105%)' }], { duration: 380, easing: 'cubic-bezier(.6,0,.8,.4)', fill: 'forwards' }).onfinish = () => {
         wi = (wi + 1) % words.length; lw.textContent = words[wi];
@@ -853,7 +860,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     const spoke = el('path', { class: 'edge', id: 'sp' + i, d: `M${cx} ${cy} L${hx} ${hy}` }, G);
     if (!reduce) {
       const dot = el('circle', { r: 2.6, fill: '#fff' }, G);
-      const m = el('animateMotion', { dur: (2.4 + i * .35) + 's', repeatCount: 'indefinite' }, dot);
+      const m = el('animateMotion', { dur: (5 + i * .6) + 's', repeatCount: 'indefinite' }, dot);
       el('mpath', { href: '#sp' + i }, m);
     }
     const fan = [-44, 0, 44];
@@ -914,7 +921,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     x.H.addEventListener('focus', () => { stop(); show(i); });
   });
   show(0);
-  if (!reduce) timer = setInterval(() => show((cur + 1) % groups.length), 3200);
+  if (!reduce) timer = setInterval(() => show((cur + 1) % groups.length), 6500);
 
   // use-case funnel: 27 ideas, 9 use cases, 3 worth doing (schematic)
   const fsvg = document.getElementById('funnelsvg');
