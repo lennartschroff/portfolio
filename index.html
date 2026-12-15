@@ -94,7 +94,7 @@ nav ul a.cta:hover{background:var(--or);color:#fff;filter:brightness(1.08)}
 .map{margin-top:clamp(24px,3vw,40px)}
 @media (max-width:940px){.hero-grid{grid-template-columns:1fr}}
 .hero h1{font-size:clamp(44px,6.6vw,98px);max-width:11ch;margin:clamp(30px,4.4vw,64px) 0 clamp(20px,2.6vw,30px)}
-.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.22em;margin-bottom:-.22em}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .22em;margin:-.14em -.04em -.22em}
 .hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:rise .9s var(--ease) forwards}
 @keyframes rise{to{transform:none}}
 .hero h1 em{font-style:normal;color:var(--or-soft)}
@@ -418,7 +418,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
         <h1 aria-label="In the room while it's still being decided.">
           <span class="w"><span style="animation-delay:.05s">in</span></span> <span class="w"><span style="animation-delay:.1s">the</span></span> <span class="w"><span style="animation-delay:.15s">room</span></span>
           <span class="w"><span style="animation-delay:.2s">while</span></span> <span class="w"><span style="animation-delay:.25s">it's</span></span> <span class="w"><span style="animation-delay:.3s"><em>still</em></span></span>
-          <span class="w"><span style="animation-delay:.35s"><em>being</em></span></span> <span class="w"><span style="animation-delay:.4s"><em>decided.</em></span></span>
+          <span class="w"><span style="animation-delay:.35s"><em>being</em></span></span> <span class="w"><span style="animation-delay:.4s"><em id="lastw">decided.</em></span></span>
         </h1>
         <p class="lede">I'd rather join a company early than once the playbook is written. In <b>15+ client projects</b> I've sold the work, set up structure where there was none, made AI useful for teams and built my own tools with Claude Code. Now I want to do that for one company and stay.</p>
         <div class="btns">
@@ -784,6 +784,20 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   const setFh = () => flow && flow.style.setProperty('--fh', (flow.offsetHeight - 24) + 'px');
   setFh(); addEventListener('resize', setFh);
 
+  // last word of the headline: decided, built, shaped, written
+  const lw = document.getElementById('lastw');
+  if (lw && !reduce && lw.animate) {
+    const words = ['decided.', 'built.', 'shaped.', 'written.'];
+    let wi = 0;
+    const box = lw.parentElement;
+    setTimeout(() => setInterval(() => {
+      box.animate([{ transform: 'none' }, { transform: 'translateY(-105%)' }], { duration: 380, easing: 'cubic-bezier(.6,0,.8,.4)', fill: 'forwards' }).onfinish = () => {
+        wi = (wi + 1) % words.length; lw.textContent = words[wi];
+        box.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+      };
+    }, 3200), 2400);
+  }
+
   // rotating target role in the hero
   const roleEl = document.getElementById('role');
   const roles = ['chief of staff', 'founders associate', 'your startup', 'a scale-up that fits'];
@@ -809,7 +823,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
              ['3', 'clients', 'Freelance alongside my master\'s: courses, websites and e-commerce, from idea to three paying clients.', 'I know what it takes before someone pays.'],
              ['GEO', 'engine', 'Designed and built GEO Engine myself: an AI tool that checks whether ChatGPT, Claude and Gemini mention a brand.', 'I ship working things, not only slides.']] },
     { k: 'AI',    a: -45,  cap: '<b>Make AI useful.</b> AI use case identification in 6+ promptathons, my own agents in Claude Code.',
-      sats: [['6+', 'workshops', 'Designed and ran 6+ promptathons on AI use case identification, for insurance, industry, the public sector and pharma.', 'I find where AI pays off, not where it only looks good.'],
+      sats: [['6+', 'promptathons', 'Designed and ran 6+ promptathons on AI use case identification, for insurance, industry, the public sector and pharma.', 'I find where AI pays off, not where it only looks good.'],
              ['150', 'people', 'Promptathons and workshops with 25 to 150 participants per event.', 'I can get a big room to work, not just listen.'],
              ['Claude', 'code', 'My own agents, workflows and tools, built almost entirely in Claude Code. Certified by Anthropic.', 'I build the small tools a team needs myself.']] },
     { k: 'steer', a: 45,   cap: '<b>Steer.</b> A decision board with 5 senior stakeholders and 20+ departments, a programme from red to green in three months.',
@@ -849,10 +863,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       el('path', { class: 'edge sat', d: `M${hx} ${hy} L${sx} ${sy}` }, G);
       const S = el('g', { class: 'sat-n float', tabindex: 0, role: 'button', 'aria-label': s[0] + ' ' + s[1], style: `animation-delay:${-(i * 3 + j) * .7}s` }, G);
       sEls.push({ S, i, j });
-      el('circle', { class: 'bk', cx: sx, cy: sy, r: 27 }, S);
-      el('circle', { cx: sx, cy: sy, r: 27 }, S);
+      el('circle', { class: 'bk', cx: sx, cy: sy, r: 28 }, S);
+      el('circle', { cx: sx, cy: sy, r: 28 }, S);
       const v = el('text', { class: 'v', x: sx, y: sy + 1, 'text-anchor': 'middle' }, S); v.textContent = s[0];
-      const l = el('text', { x: sx, y: sy + 13, 'text-anchor': 'middle', style: 'font-size:8px;opacity:.9' }, S); l.textContent = s[1];
+      const l = el('text', { x: sx, y: sy + 13, 'text-anchor': 'middle', style: 'font-size:' + (s[1].length > 9 ? 7 : 8) + 'px;opacity:.9' }, S); l.textContent = s[1];
     });
     const H = el('g', { class: 'hub', tabindex: 0, role: 'button', 'aria-label': g.k }, G);
     el('circle', { cx: hx, cy: hy, r: 22 }, H);
