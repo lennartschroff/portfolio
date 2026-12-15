@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lennart Schroff | Programmes, AI enablement, building from scratch</title>
+<meta name="description" content="Lennart Schroff builds the organisation around new technology: programme management, AI enablement and his own tools built with Claude Code. Munich.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lennart Schroff | I build the organisation around new technology">
+<meta property="og:description" content="Programmes, AI enablement and tools built with Claude Code. Munich.">
+<meta name="theme-color" content="#e2561c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var t = localStorage.getItem('theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+    document.documentElement.classList.add('js');
+  })();
+</script>
+<style>
+:root{
+  --or:#e2561c; --or-hi:#f0703a; --or-soft:#ffd9c7;
+  --page:#ffffff; --surface:#faf8f5; --surface2:#f3efe9; --fg:#161616; --fg2:#2d2d2d; --mute:#6b6b6b; --line:#ebe7e1;
+  --ink:#161616; --ink-fg:#f3f3f3; --ink-mute:#a2a2a2; --ink-line:#2d2d2d;
+  --good:#1f9d55; --amber:#e0a040; --bad:#e2561c;
+  --sans:'Inter Tight',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --wrap:min(1180px,100% - 48px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+[data-theme=dark]{
+  --page:#121212; --surface:#1a1a1a; --surface2:#202020; --fg:#f3f3f3; --fg2:#d4d4d4; --mute:#a2a2a2; --line:#2a2a2a;
+  --ink:#1e1e1e; --ink-line:#333;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--page);color:var(--fg);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+::selection{background:var(--or);color:#fff}
+a{color:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
+h1,h2,h3{letter-spacing:-.045em;line-height:.95;font-weight:600}
+.ph{background:color-mix(in srgb,var(--or) 16%,transparent);border-radius:3px;padding:0 4px;font-style:normal}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--fg);color:var(--page);padding:8px 12px;border-radius:6px}
+
+/* progress bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--or);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:21px;text-decoration:none;letter-spacing:-.05em}
+.logo i{color:var(--or);font-style:normal;display:inline-block;animation:blink 2.4s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+nav ul{display:flex;gap:4px;list-style:none;align-items:center;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mute);padding:7px 11px;border-radius:7px;transition:color .2s,background .2s}
+nav ul a:hover,nav ul a.on{color:var(--fg);background:var(--surface2)}
+#theme{width:38px;height:38px;margin-left:8px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--fg);cursor:pointer;display:grid;place-items:center;transition:transform .4s var(--ease)}
+#theme:hover{transform:rotate(180deg)}
+#theme svg{width:17px;height:17px}
+@media (max-width:820px){nav ul li.hide-m{display:none}}
+
+/* hero */
+.hero{padding-top:20px}
+.slab{position:relative;overflow:hidden;background:var(--or);color:#fff;border-radius:10px;padding:clamp(24px,4vw,56px)}
+.slab::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.3px);background-size:18px 18px;
+  -webkit-mask-image:radial-gradient(circle at var(--mx,70%) var(--my,30%),#000 0,transparent 60%);mask-image:radial-gradient(circle at var(--mx,70%) var(--my,30%),#000 0,transparent 60%);transition:--mx .2s}
+.slab::after{content:"";position:absolute;width:640px;height:640px;right:-200px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,170,.5),transparent 65%);filter:blur(10px);animation:float 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes float{to{transform:translate(-120px,80px) scale(1.15)}}
+.slab>*{position:relative;z-index:1}
+.slab-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.3)}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status b{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(46px,7.8vw,118px);max-width:12ch;margin:clamp(34px,5vw,76px) 0 clamp(22px,3vw,34px)}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:rise .9s var(--ease) forwards}
+@keyframes rise{to{transform:none}}
+.hero h1 em{font-style:normal;color:var(--or-soft)}
+.lede{max-width:50ch;font-size:clamp(17px,1.5vw,20px);opacity:.95}
+
+/* hero diagram */
+.flow{background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:18px;margin-bottom:6px}
+.flow .mono{opacity:.8;display:flex;justify-content:space-between;margin-bottom:12px}
+.flow svg{width:100%;height:auto;display:block;overflow:visible}
+.flow .lbl{font:500 10.5px var(--mono);fill:#fff}
+.flow .sub{font:400 9.5px var(--mono);fill:rgba(255,255,255,.7)}
+.flow .dash{stroke-dasharray:4 5;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(30px,4vw,48px);border-top:1px solid rgba(255,255,255,.3)}
+.kpis div{padding:18px 20px 0 0;font-size:14px;opacity:.92}
+.kpis div+div{padding-left:20px;border-left:1px solid rgba(255,255,255,.3)}
+.kpis strong{display:block;font-size:clamp(36px,4.6vw,62px);letter-spacing:-.05em;line-height:1;margin-bottom:8px;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.kpis{grid-template-columns:1fr}.kpis div+div{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.3);margin-top:14px}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 19px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;background:#161616;color:#fff;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);margin-top:clamp(40px,6vw,72px);padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:flex;gap:40px;width:max-content;animation:scroll 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-.03em;white-space:nowrap;color:var(--mute);display:flex;align-items:center;gap:40px}
+.marquee span::after{content:"✳";color:var(--or);font-size:.8em}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding-block:clamp(84px,10vw,148px) 0;scroll-margin-top:40px}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,52px)}
+.shead h2{font-size:clamp(44px,6.8vw,100px)}
+.shead h2 sup{font:500 13px var(--mono);color:var(--or);vertical-align:top;margin-left:6px;letter-spacing:0}
+.shead .mono{color:var(--mute)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* work cards */
+.cases{display:grid;gap:18px}
+.case{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,4vw,60px);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(22px,3.2vw,44px);transition:transform .4s var(--ease),box-shadow .4s,border-color .4s}
+.case:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(0,0,0,.35);border-color:color-mix(in srgb,var(--or) 40%,var(--line))}
+.case.feature{background:var(--ink);color:var(--ink-fg);border-color:var(--ink-line)}
+.case.feature .tag{color:var(--ink-mute)}
+[data-theme=dark] .case.feature{border-color:color-mix(in srgb,var(--or) 45%,#333)}
+@media (max-width:860px){.case{grid-template-columns:1fr}}
+.tag{color:var(--mute);margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag .no{color:var(--or)}
+.case h3{font-size:clamp(30px,3.4vw,46px);margin-bottom:18px}
+.case p{opacity:.88;max-width:56ch}
+.case p+p{margin-top:12px}
+.case blockquote{margin-top:24px;padding:4px 0 4px 18px;border-left:3px solid var(--or);font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-.02em;line-height:1.3}
+.nums{display:grid;gap:16px;align-content:start}
+.nums div{border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);padding-top:12px;font-size:14.5px;opacity:.9}
+.nums strong{display:block;font-size:clamp(32px,3.6vw,50px);letter-spacing:-.05em;line-height:1;color:var(--or);font-weight:600;margin-bottom:6px;font-variant-numeric:tabular-nums;opacity:1}
+.case.feature .nums strong{color:var(--or-hi)}
+.more{display:inline-flex;gap:6px;margin-top:22px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--or);padding-bottom:2px}
+.more:hover{color:var(--or)}
+
+/* programme status visual */
+.rag{margin-top:26px;background:rgba(255,255,255,.04);border:1px solid var(--ink-line);border-radius:8px;padding:16px 18px}
+.rag .mono{color:var(--ink-mute);display:flex;justify-content:space-between}
+.rag-bar{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0 8px}
+.rag-bar i{height:26px;border-radius:3px;background:#2d2d2d;transition:background .5s}
+.rag.in .rag-bar i{background:var(--c)}
+.rag-bar i:nth-child(1){--c:var(--bad);transition-delay:.1s}.rag-bar i:nth-child(2){--c:var(--amber);transition-delay:.25s}.rag-bar i:nth-child(3){--c:var(--amber);transition-delay:.4s}
+.rag-bar i:nth-child(n+4){--c:var(--good)}.rag-bar i:nth-child(4){transition-delay:.55s}.rag-bar i:nth-child(5){transition-delay:.7s}.rag-bar i:nth-child(6){transition-delay:.85s}
+.rag-bar i:nth-child(7){transition-delay:1s}.rag-bar i:nth-child(8){transition-delay:1.15s}.rag-bar i:nth-child(9){transition-delay:1.3s}.rag-bar i:nth-child(10){transition-delay:1.45s}
+.rag-legend{display:flex;justify-content:space-between}
+
+/* GEO mock */
+.geo{margin-top:24px;border:1px solid var(--line);border-radius:8px;background:var(--page);overflow:hidden}
+.geo .hd{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--mute)}
+.geo .r{display:grid;grid-template-columns:90px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.geo .r:last-child{border-bottom:0}
+.geo .bar{height:6px;border-radius:3px;background:var(--surface2);overflow:hidden}
+.geo .bar b{display:block;height:100%;width:0;background:var(--fg);border-radius:3px;transition:width 1.2s var(--ease)}
+.geo.in .bar b{width:var(--w)}
+.pill{font:500 11px var(--mono);padding:3px 8px;border-radius:999px;border:1px solid var(--line)}
+.pill.c{background:var(--fg);color:var(--page);border-color:var(--fg)}
+.pill.a{color:var(--or);border-color:var(--or)}
+
+/* how I work */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:860px){.grid3{grid-template-columns:1fr}}
+.cell{position:relative;border:1px solid var(--line);border-radius:10px;padding:26px;background:var(--surface);overflow:hidden;transition:border-color .3s}
+.cell::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--or);transition:width .6s var(--ease)}
+.cell:hover::before{width:100%}
+.cell:hover{border-color:color-mix(in srgb,var(--or) 35%,var(--line))}
+.cell .big{font-size:76px;font-weight:600;letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:1.2px var(--or);display:block;margin-bottom:28px}
+.cell h3{font-size:26px;margin-bottom:12px;letter-spacing:-.035em;line-height:1.08}
+.cell p{color:var(--mute);font-size:16px}
+
+/* timeline */
+.tl{position:relative;border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.row::before{content:"";position:absolute;left:-24px;top:34px;width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.row:hover::before{background:var(--or);transform:scale(1.4)}
+.row.now::before{background:var(--or)}
+@media (max-width:860px){.row{grid-template-columns:1fr;gap:6px}.row::before{display:none}}
+.row .mono{color:var(--mute);padding-top:5px}
+.row h3{font-size:23px;letter-spacing:-.03em;line-height:1.2}
+.row h3 small{display:block;font-size:15px;color:var(--mute);font-weight:400;letter-spacing:0;margin-top:4px}
+.row p{color:var(--fg2);font-size:16px}
+
+/* skills + certs */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px)}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.two h3{font-size:26px;letter-spacing:-.035em;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:15px;background:var(--surface);transition:transform .2s,border-color .2s,color .2s}
+.chips span:hover{transform:translateY(-2px);border-color:var(--or);color:var(--or)}
+.chips span.hot{border-color:var(--or);color:var(--or);background:color-mix(in srgb,var(--or) 7%,transparent)}
+.certs{list-style:none;border-top:1px solid var(--line)}
+.certs li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
+.certs li .mono{color:var(--mute)}
+.langs{margin-top:28px}
+
+/* contact */
+.contact{padding-bottom:40px}
+.contact h2{font-size:clamp(68px,14vw,210px);letter-spacing:-.065em;line-height:.82}
+.contact h2 span{color:var(--or)}
+.contact .row2{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px;margin:28px 0 40px}
+.contact p{color:var(--mute);max-width:48ch;font-size:19px}
+.links{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+@media (max-width:700px){.links{grid-template-columns:1fr}}
+.links a{padding:20px 0;text-decoration:none;border-bottom:1px solid var(--line);font-size:19px;transition:color .2s,padding .3s var(--ease)}
+.links a .mono{display:block;color:var(--mute);margin-bottom:4px}
+.links a:hover{color:var(--or);padding-left:8px}
+.btn.or{background:var(--or)}
+footer{border-top:1px solid var(--line);margin-top:70px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px 0;color:var(--mute)}
+footer a{text-decoration:none}footer a:hover{color:var(--or)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .w>span{transform:none}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to content</a>
+<div id="progress"></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Lennart Schroff, back to top">ls<i>.</i></a>
+  <ul>
+    <li class="hide-m"><a href="#work">work</a></li>
+    <li class="hide-m"><a href="#how">how i work</a></li>
+    <li class="hide-m"><a href="#background">background</a></li>
+    <li class="hide-m"><a href="#skills">skills</a></li>
+    <li class="hide-m"><a href="#contact">contact</a></li>
+    <li><button id="theme" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button></li>
+  </ul>
+</div></nav>
+
+<main id="top">
+
+<!-- HERO -->
+<header class="hero wrap">
+  <div class="slab" id="slab">
+    <div class="slab-top mono">
+      <span>lennart schroff</span>
+      <span class="status"><b></b>open to new roles · from Jan 2027 · munich</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1 aria-label="I build the organisation around new technology.">
+          <span class="w"><span style="animation-delay:.05s">i</span></span> <span class="w"><span style="animation-delay:.1s">build</span></span> <span class="w"><span style="animation-delay:.15s">the</span></span>
+          <span class="w"><span style="animation-delay:.2s"><em>organisation</em></span></span>
+          <span class="w"><span style="animation-delay:.25s">around</span></span> <span class="w"><span style="animation-delay:.3s">new</span></span>
+          <span class="w"><span style="animation-delay:.35s">technology.</span></span>
+        </h1>
+        <p class="lede">Programmes that need structure before anyone has defined the roles, AI that teams actually start using, and my own tools built with Claude Code.</p>
+      </div>
+      <div class="flow" aria-hidden="true">
+        <div class="mono"><span>fig. 1 · how i work</span><span>schematic</span></div>
+        <svg viewBox="0 0 300 190">
+          <g stroke="rgba(255,255,255,.75)" stroke-width="1.4" fill="none">
+            <path class="dash" d="M62 40 H238"/>
+            <path class="dash" d="M150 52 V88"/>
+            <path class="dash" d="M150 120 V150"/>
+            <path class="dash" d="M62 52 Q62 104 112 104"/>
+            <path class="dash" d="M238 52 Q238 104 188 104"/>
+          </g>
+          <g fill="#fff"><circle cx="62" cy="40" r="5"/><circle cx="238" cy="40" r="5"/><circle cx="150" cy="40" r="5"/></g>
+          <text class="lbl" x="62" y="20" text-anchor="middle">tech</text><text class="sub" x="62" y="31" text-anchor="middle">studio · ai · tools</text>
+          <text class="lbl" x="150" y="20" text-anchor="middle">plan</text><text class="sub" x="150" y="31" text-anchor="middle">rolling</text>
+          <text class="lbl" x="238" y="20" text-anchor="middle">people</text><text class="sub" x="238" y="31" text-anchor="middle">roles · teams</text>
+          <rect x="112" y="88" width="76" height="32" rx="5" fill="#fff"/>
+          <text x="150" y="108" text-anchor="middle" style="font:600 11px var(--mono);fill:#e2561c">structure</text>
+          <rect x="100" y="150" width="100" height="30" rx="15" fill="none" stroke="#fff" stroke-width="1.4"/>
+          <text class="lbl" x="150" y="169" text-anchor="middle">go-live ✓</text>
+        </svg>
+      </div>
+    </div>
+    <div class="kpis">
+      <div><strong data-count="300" data-prefix="~">~300</strong>people trained and ready for go-live of a new broadcast studio in top-tier football</div>
+      <div><strong data-count="15" data-suffix="+">15+</strong>international projects, with budgets of up to €800K</div>
+      <div><strong data-count="3" data-suffix=" months">3 months</strong>to bring a 10-month programme from red to green</div>
+    </div>
+    <div class="btns">
+      <a class="btn" href="#work">see the work ↓</a>
+      <a class="btn ghost" href="#contact">get in touch</a>
+      <a class="btn ghost" href="resume.pdf">résumé (PDF) ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="marquee wrap" aria-hidden="true"><div class="track">
+  <span>programme management</span><span>AI enablement</span><span>Claude Code</span><span>trainings &amp; workshops</span><span>building from scratch</span><span>stakeholder reporting</span><span>GEO / AI search</span>
+  <span>programme management</span><span>AI enablement</span><span>Claude Code</span><span>trainings &amp; workshops</span><span>building from scratch</span><span>stakeholder reporting</span><span>GEO / AI search</span>
+</div></div>
+
+<!-- WORK -->
+<section id="work" class="wrap">
+  <div class="shead rv"><h2>the work<sup>04</sup></h2><span class="mono">programmes · innovation · ai · building</span></div>
+
+  <div class="cases">
+
+    <article class="case feature rv">
+      <div>
+        <span class="tag mono"><span class="no">01</span><span>programme management</span><span>·</span><span class="ph">[employer]</span><span>·</span><span>Oct 2025 – <span class="ph">[end]</span></span></span>
+        <h3>a new broadcast studio in top-tier football</h3>
+        <p>A 10-month training programme for a new broadcast studio. When I joined in October 2025, the programme was red and the roles were still undefined. I set up the structure anyway, planned on a rolling basis and coordinated with the system integrator.</p>
+        <p>By January 2026 the programme was green. In the end there were 55 trainings from more than 40 providers, regular reporting to top management, and about 300 people ready for go-live.</p>
+        <blockquote>While the engineers built the studio, I built the organisation around it.</blockquote>
+      </div>
+      <div>
+        <div class="nums">
+          <div><strong>red → green</strong>within three months</div>
+          <div><strong data-count="55">55</strong>trainings from 40+ providers</div>
+          <div><strong data-count="300" data-prefix="~">~300</strong>people ready for go-live</div>
+        </div>
+        <div class="rag" aria-label="Programme status went from red to amber to green">
+          <div class="mono"><span>programme status</span><span>10 months</span></div>
+          <div class="rag-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="rag-legend mono"><span>oct 2025</span><span>jan 2026 · green</span><span>go-live</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="case rv">
+      <div>
+        <span class="tag mono"><span class="no">02</span><span>HYVE</span><span>·</span><span class="ph">[role]</span><span>·</span><span class="ph">[dates]</span></span>
+        <h3>international innovation projects</h3>
+        <p>More than 15 international projects with budgets of up to €800K. I usually put together and led the project teams myself, with 2 to 12 people depending on the project.</p>
+        <p>Alongside the client work I built a GEO workflow in Claude Code that shows how the company appears in AI search.</p>
+      </div>
+      <div class="nums">
+        <div><strong data-count="15" data-suffix="+">15+</strong>international projects</div>
+        <div><strong data-count="800" data-prefix="€" data-suffix="K">€800K</strong>largest project budget</div>
+        <div><strong>2–12</strong>people per project team</div>
+      </div>
+    </article>
+
+    <article class="case rv">
+      <div>
+        <span class="tag mono"><span class="no">03</span><span>[bu:st]</span><span>·</span><span class="ph">[role]</span><span>·</span><span class="ph">[dates]</span></span>
+        <h3>a car brand's weekly decision board</h3>
+        <p>I worked with the weekly decision board of a car brand and scoped around 300 technical change requests. I'm not an engineer by training. This is where I learned to get into technical topics quickly.</p>
+      </div>
+      <div class="nums">
+        <div><strong data-count="300" data-prefix="~">~300</strong>technical change requests scoped</div>
+        <div><strong>weekly</strong>decision board with the client</div>
+      </div>
+    </article>
+
+    <article class="case rv">
+      <div>
+        <span class="tag mono"><span class="no">04</span><span>side project</span><span>·</span><span>Claude Code</span><span>·</span><span>2026</span></span>
+        <h3>GEO Engine</h3>
+        <p>A tool that checks whether ChatGPT, Claude and Gemini mention a brand, shows which sources they cite, audits the brand's website and helps write content that assistants can cite. I designed it and built it with Claude Code.</p>
+        <a class="more" href="https://github.com/lennartschroff/geo-engine">view on GitHub ↗</a>
+      </div>
+      <div>
+        <div class="geo" aria-label="Schematic: how often each assistant names a brand">
+          <div class="hd mono"><span>key questions · demo brand</span><span>schematic</span></div>
+          <div class="r"><span>ChatGPT</span><span class="bar"><b style="--w:72%"></b></span><span class="pill c">cited</span></div>
+          <div class="r"><span>Claude</span><span class="bar"><b style="--w:48%"></b></span><span class="pill">mentioned</span></div>
+          <div class="r"><span>Gemini</span><span class="bar"><b style="--w:14%"></b></span><span class="pill a">absent</span></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section id="how" class="wrap">
+  <div class="shead rv"><h2>how i work</h2><span class="mono">3 things i do best</span></div>
+  <div class="grid3">
+    <div class="cell rv">
+      <span class="big">01</span>
+      <h3>structure before the playbook exists</h3>
+      <p>I'd rather be in the room while everything is still being decided. Roles, plans and reporting come first, then the programme can run.</p>
+    </div>
+    <div class="cell rv" style="transition-delay:.08s">
+      <span class="big">02</span>
+      <h3>AI that teams actually use</h3>
+      <p>Workshops and trainings on AI for teams and decision-makers, and my own agents and workflows, built almost entirely in Claude Code.</p>
+    </div>
+    <div class="cell rv" style="transition-delay:.16s">
+      <span class="big">03</span>
+      <h3>building from scratch</h3>
+      <p>What I enjoy most is shaping how things work and building them from scratch: as a freelancer during my master's, and in the M.A., where I took a venture from problem analysis to a full business case.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BACKGROUND -->
+<section id="background" class="wrap">
+  <div class="shead rv"><h2>background</h2><span class="mono">munich · german native · english <span class="ph">[level]</span></span></div>
+  <div class="tl rv">
+    <div class="row now">
+      <span class="mono">Oct 2025 – <span class="ph">[end]</span></span>
+      <h3><span class="ph">[role]</span><small><span class="ph">[employer]</span> · broadcast studio, top-tier football</small></h3>
+      <p>10-month training programme. Red to green within three months, 55 trainings from 40+ providers, ~300 people ready for go-live.</p>
+    </div>
+    <div class="row">
+      <span class="mono"><span class="ph">[dates]</span></span>
+      <h3><span class="ph">[role]</span><small>HYVE · <span class="ph">[city]</span></small></h3>
+      <p>15+ international projects with budgets up to €800K and project teams of 2–12. GEO workflow in Claude Code.</p>
+    </div>
+    <div class="row">
+      <span class="mono"><span class="ph">[dates]</span></span>
+      <h3><span class="ph">[role]</span><small>[bu:st]</small></h3>
+      <p>Weekly decision board of a car brand, around 300 technical change requests scoped.</p>
+    </div>
+    <div class="row">
+      <span class="mono">2021 – 2023</span>
+      <h3>Freelancer<small>digital products</small></h3>
+      <p>Built digital products for 3 clients during my master's, about €15K in revenue a year.</p>
+    </div>
+    <div class="row">
+      <span class="mono"><span class="ph">[dates]</span></span>
+      <h3>M.A. Digital Entrepreneurship<small><span class="ph">[university]</span></small></h3>
+      <p>Took a venture for a real problem from problem analysis to a full business case.</p>
+    </div>
+    <div class="row">
+      <span class="mono"><span class="ph">[dates]</span></span>
+      <h3><span class="ph">[bachelor's degree]</span><small><span class="ph">[university]</span></small></h3>
+      <p><span class="ph">[one line, optional]</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS + CERTS -->
+<section id="skills" class="wrap">
+  <div class="shead rv"><h2>skills</h2><span class="mono">tools · certificates · languages</span></div>
+  <div class="two">
+    <div class="rv">
+      <h3>what i work with</h3>
+      <div class="chips">
+        <span class="hot">Claude Code</span><span class="hot">AI enablement</span><span class="hot">programme management</span>
+        <span>trainings &amp; workshops</span><span>stakeholder reporting</span><span>business cases</span>
+        <span>GEO / AI search</span><span>scoping change requests</span><span>rolling planning</span>
+        <span class="ph">[tool]</span><span class="ph">[tool]</span><span class="ph">[tool]</span>
+      </div>
+      <div class="langs">
+        <h3>languages</h3>
+        <div class="chips"><span>German · native</span><span>English · <span class="ph">[level]</span></span></div>
+      </div>
+    </div>
+    <div class="rv" style="transition-delay:.08s">
+      <h3>certificates</h3>
+      <ul class="certs">
+        <li><span class="ph">[certificate]</span><span class="mono"><span class="ph">[issuer · year]</span></span></li>
+        <li><span class="ph">[certificate]</span><span class="mono"><span class="ph">[issuer · year]</span></span></li>
+        <li><span class="ph">[certificate]</span><span class="mono"><span class="ph">[issuer · year]</span></span></li>
+        <li><span class="ph">[certificate]</span><span class="mono"><span class="ph">[issuer · year]</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="wrap contact">
+  <h2 class="rv">let's<br>talk<span>.</span></h2>
+  <div class="row2 rv">
+    <p>I'm looking for a team where I can help build the company from early on. Based in Munich, available from January 2027.</p>
+    <a class="btn or" href="mailto:[placeholder]">write me an email →</a>
+  </div>
+  <div class="links rv">
+    <a href="mailto:[placeholder]"><span class="mono">email</span><span class="ph">[email]</span></a>
+    <a href="https://www.linkedin.com/in/lennart-schroff-a85684174/"><span class="mono">linkedin</span>lennart-schroff ↗</a>
+    <a href="resume.pdf"><span class="mono">résumé</span>download the PDF ↗</a>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap mono">
+  <span>lennart schroff · munich · 2026</span>
+  <a href="#top">back to top ↑</a>
+</div></footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // theme
+  document.getElementById('theme').addEventListener('click', function () {
+    var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = t;
+    localStorage.setItem('theme', t);
+  });
+
+  // scroll progress
+  var bar = document.getElementById('progress');
+  function onScroll() {
+    var h = document.body.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // hero spotlight follows the pointer
+  var slab = document.getElementById('slab');
+  slab.addEventListener('pointermove', function (e) {
+    var r = slab.getBoundingClientRect();
+    slab.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    slab.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+
+  // count-up numbers
+  function countUp(el) {
+    var end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    if (reduce) return;
+    var t0 = null, dur = 1300;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + Math.round(end * e) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      en.target.querySelectorAll('[data-count]').forEach(countUp);
+      en.target.querySelectorAll('.rag,.geo').forEach(function (x) { x.classList.add('in'); });
+      io.unobserve(en.target);
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll('.rv,.kpis').forEach(function (el) { io.observe(el); });
+
+  // active nav link
+  var links = document.querySelectorAll('nav ul a');
+  var so = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(function (s) { so.observe(s); });
+})();
+</script>
+</body>
+</html>
