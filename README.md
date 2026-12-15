@@ -6,7 +6,7 @@ Personal site of Lennart Schroff: plain HTML and CSS, no build step.
 - `favicon.svg`: tab icon
 - `resume.pdf`: add the current CV here; the page links to it
 
-Highlighted `[placeholder]` text still needs real content.
+Add `resume.pdf` before publishing; the page links to it.
 
 ## Publish with GitHub Pages
 Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
