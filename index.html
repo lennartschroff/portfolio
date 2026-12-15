@@ -84,7 +84,7 @@ nav ul a:hover,nav ul a.on{color:var(--fg);background:var(--surface2)}
 .status b{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 2s infinite}
 .seek{display:inline-flex;align-items:center;gap:8px}
 .seek svg{flex:none;width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
-.seek b{display:inline-block;min-width:18ch;font-weight:500;color:#fff;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:1px}
+.seek b{display:inline-block;min-width:32ch;font-weight:500;color:#fff;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:1px}
 .caret{display:inline-block;width:1px;height:1.05em;background:#fff;margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
@@ -370,7 +370,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   <div class="slab" id="slab">
     <div class="slab-top mono">
       <span class="who">lennart schroff · innovation &amp; AI consultant · munich</span>
-      <span class="seek" aria-label="Looking for a role as chief of staff or founders associate, from January 2027"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span aria-hidden="true">looking for <b id="role">chief of staff</b><i class="caret"></i> from jan 2027</span></span>
+      <span class="seek" aria-label="Looking for a role as chief of staff or founders associate at a startup or scale-up, from January 2027"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span aria-hidden="true">looking for <b><span id="role">chief of staff at a startup</span><i class="caret"></i></b> from jan 2027</span></span>
     </div>
     <div class="hero-grid">
       <div>
@@ -706,7 +706,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 
   // rotating target role in the hero
   const roleEl = document.getElementById('role');
-  const roles = ['chief of staff', 'founders associate'];
+  const roles = ['chief of staff at a startup', 'founders associate at a scale-up', 'chief of staff at a scale-up', 'founders associate at a startup'];
   if (!reduce) {
     let ri = 0;
     const type = (txt, i) => { roleEl.textContent = txt.slice(0, i); if (i < txt.length) setTimeout(() => type(txt, i + 1), 55); else setTimeout(erase, 2600); };
