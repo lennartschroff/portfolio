@@ -788,7 +788,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   <a data-m="app">open my mail app</a>
 </div>
 <footer><div class="wrap mono">
-  <span>lennart schroff · munich · 2026</span>
+  <span>lennart schroff · munich · 2026 · visits are counted anonymously with GoatCounter, no cookies</span>
   <a href="#top">back to top ↑</a>
 </div></footer>
 
@@ -847,7 +847,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 
 
   // analytics (GoatCounter: no cookies, no personal data). Set the site code to turn it on.
-  const GC_CODE = '';
+  const GC_CODE = 'lennarts';
   const track = (name, title) => { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'event/' + name, title: title || name, event: true }); };
   if (GC_CODE) {
     const sc = document.createElement('script');
