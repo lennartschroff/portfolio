@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lennart Schroff | Innovation &amp; AI consultant</title>
 <meta name="claude:search" content="A one-page personal portfolio aimed at startup founders: a bold orange hero with an interactive map of skills and proof points, four capability cards, three case studies with animated visuals, a career timeline and contact links. Visitors hover the map, scroll through the work and can switch between light and dark mode. Similar to a personal website or online CV.">
-<meta name="description" content="Lennart Schroff, innovation and AI consultant in Munich, looking for a founders associate or chief of staff role from January 2027: sales with a 71% win rate, programmes built from scratch, AI use case identification and tools built with Claude Code.">
+<meta name="description" content="Lennart Schroff, innovation and AI consultant in Munich, looking for a chief of staff or founders associate role from January 2027: sales with a 71% win rate, programmes built from scratch, AI use case identification and tools built with Claude Code.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lennart Schroff | In the room while it's still being decided">
 <meta property="og:description" content="Innovation and AI consultant in Munich, looking to join a founding team from January 2027.">
@@ -96,7 +96,7 @@ nav ul a:hover,nav ul a.on{color:var(--fg);background:var(--surface2)}
 @keyframes dash{to{stroke-dashoffset:-14}}
 .map .ring{fill:none;stroke:rgba(255,255,255,.18);stroke-dasharray:2 5}
 .map .core circle{fill:#fff}
-.map .core text{font:700 13px var(--sans);fill:var(--or);letter-spacing:-.02em}
+.map .core text{font:600 11px var(--mono);fill:var(--or)}
 .map .hub{cursor:pointer}
 .map .hub circle{fill:var(--or);stroke:#fff;stroke-width:1.6;transition:fill .3s,r .3s}
 .map .hub text{font:600 12px var(--mono);fill:#fff;pointer-events:none}
@@ -183,12 +183,21 @@ section{padding-block:clamp(84px,10vw,144px) 0}
 .more:hover{color:var(--or)}
 
 /* use-case funnel */
-.funnel{background:rgba(255,255,255,.04);border:1px solid var(--ink-line);border-radius:10px;padding:16px 18px}
+.funnel{background:rgba(255,255,255,.04);border:1px solid var(--ink-line);border-radius:10px;padding:16px 18px;align-self:center}
 .funnel .mono{color:var(--ink-mute);display:flex;justify-content:space-between}
 .funnel svg{width:100%;height:auto;display:block;margin:8px 0 2px}
-.funnel .d{fill:#5c5c5c;transition:cx 1.4s var(--ease),cy 1.4s var(--ease),fill .6s,r .6s}
 .funnel .lbl{font:500 10.5px var(--mono);fill:#a2a2a2}
-.funnel .col{stroke:#333;stroke-dasharray:2 4}
+.funnel .col{stroke:#2e2e2e;stroke-dasharray:2 4}
+.funnel .n{fill:#3a3a3a;transition:fill .5s,opacity .5s}
+.funnel .n.lit{fill:#a2a2a2}
+.funnel .n.uc.lit{fill:#f0703a}
+.funnel .n.uc.dim{fill:#5a3020}
+.funnel .n.pk{fill:#2a2a2a;stroke:#f0703a;stroke-width:0;transition:fill .5s,stroke-width .5s}
+.funnel .n.pk.lit{fill:#ffd9c7;stroke-width:4;stroke-opacity:.35}
+.funnel .ln{fill:none;stroke:#f0703a;stroke-width:1;stroke-opacity:.45;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease),stroke-opacity .5s}
+.funnel .ln.on{stroke-dashoffset:0}
+.funnel .ln.dim{stroke-opacity:.12}
+.funnel .ln.hot{stroke:#ffd9c7;stroke-opacity:.8;stroke-width:1.4}
 
 /* programme status */
 .rag{margin-top:24px;background:color-mix(in srgb,var(--fg) 3%,transparent);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
@@ -303,7 +312,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   <div class="slab" id="slab">
     <div class="slab-top mono">
       <span>lennart schroff · innovation &amp; AI consultant · munich</span>
-      <span class="status"><b></b>founders associate · chief of staff · from Jan 2027</span>
+      <span class="status"><b></b>chief of staff · founders associate · from Jan 2027</span>
     </div>
     <div class="hero-grid">
       <div>
@@ -321,15 +330,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       </div>
       <div class="map" id="map">
         <div class="mono"><span>fig. 1 · what an early team gets</span><span>hover or tap</span></div>
-        <svg id="mapsvg" viewBox="0 0 420 380" role="img" aria-label="Map of four capabilities, each linked to proof points: sell, build, AI and order"></svg>
+        <svg id="mapsvg" viewBox="0 0 420 380" role="img" aria-label="Map of four capabilities, each linked to proof points: build, AI, order and sell"></svg>
         <div class="map-cap" id="mapcap" aria-live="polite"></div>
         <div class="map-tabs" id="maptabs"></div>
       </div>
     </div>
     <div class="kpis">
-      <div><strong data-count="71" data-suffix="%">71%</strong>pitch win rate. I run acquisition from proposal to pitch myself</div>
       <div><strong data-count="300" data-prefix="~">~300</strong>people ready for go-live in a programme I built from scratch</div>
       <div><strong data-count="15" data-suffix="+">15+</strong>international client projects, budgets of up to €800K</div>
+      <div><strong data-count="6" data-suffix="+">6+</strong>AI promptathons on use case identification, with up to 150 participants</div>
     </div>
   </div>
 </header>
@@ -339,19 +348,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   <div class="shead rv"><h2>what i bring</h2><span class="mono">four things an early team needs</span></div>
   <div class="caps">
 
-    <article class="cap rv">
-      <div class="cap-top"><span class="mono">01 · sell</span><strong data-count="71" data-suffix="%">71%<small>pitch win rate</small></strong></div>
-      <h3>i can sell what we build</h3>
-      <p>At HYVE I run acquisition on my own and write most proposals myself. Selling, for me, is the same work as consulting: understand the problem well enough that the proposal already shows how to solve it.</p>
-      <div class="flowline"><span>listen</span><i>→</i><span>proposal</span><i>→</i><span>pitch</span><i>→</i><span>deliver</span></div>
-      <ul class="proof">
-        <li>Budgets from €20K to €800K</li>
-        <li>Negotiating directly at decision-maker level</li>
-      </ul>
-    </article>
 
-    <article class="cap rv" style="transition-delay:.06s">
-      <div class="cap-top"><span class="mono">02 · build</span><strong>0 → 1<small>from scratch</small></strong></div>
+    <article class="cap rv">
+      <div class="cap-top"><span class="mono">01 · build</span><strong>0 → 1<small>from scratch</small></strong></div>
       <h3>i build things from zero</h3>
       <p>What I enjoy most is shaping how things work and building them from scratch, also when nobody has defined the roles yet.</p>
       <ul class="proof">
@@ -361,8 +360,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       </ul>
     </article>
 
-    <article class="cap rv">
-      <div class="cap-top"><span class="mono">03 · AI</span><strong data-count="150">150<small>people at one promptathon</small></strong></div>
+    <article class="cap rv" style="transition-delay:.06s">
+      <div class="cap-top"><span class="mono">02 · AI</span><strong data-count="150">150<small>people at one promptathon</small></strong></div>
       <h3>i make AI useful for teams</h3>
       <p>I find where AI actually helps in a business, then get people to use it. And I use it myself every day: my own agents, workflows and tools, built almost entirely in Claude Code.</p>
       <ul class="proof">
@@ -371,8 +370,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       </ul>
     </article>
 
-    <article class="cap rv" style="transition-delay:.06s">
-      <div class="cap-top"><span class="mono">04 · order</span><strong>⅓<small>faster turnaround</small></strong></div>
+    <article class="cap rv">
+      <div class="cap-top"><span class="mono">03 · order</span><strong>⅓<small>faster turnaround</small></strong></div>
       <h3>i bring order to big rooms</h3>
       <p>I keep many people moving in the same direction: senior stakeholders, departments and project teams of 2 to 12 people that I usually put together myself.</p>
       <ul class="proof">
@@ -381,6 +380,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       </ul>
     </article>
 
+
+    <article class="cap rv" style="transition-delay:.06s">
+      <div class="cap-top"><span class="mono">04 · sell</span><strong data-count="71" data-suffix="%">71%<small>pitch win rate</small></strong></div>
+      <h3>i can sell what we build</h3>
+      <p>At HYVE I run acquisition on my own and write most proposals myself. Selling, for me, is the same work as consulting: understand the problem well enough that the proposal already shows how to solve it.</p>
+      <div class="flowline"><span>listen</span><i>→</i><span>proposal</span><i>→</i><span>pitch</span><i>→</i><span>deliver</span></div>
+      <ul class="proof">
+        <li>Budgets from €20K to €800K</li>
+        <li>Negotiating directly at decision-maker level</li>
+      </ul>
+    </article>
   </div>
 </section>
 
@@ -414,6 +424,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
         <p>When I joined in October 2025, the programme was red and the roles were still undefined. I set up the structure anyway, planned on a rolling basis and coordinated with the system integrator. By January 2026 it was green.</p>
         <p>I trained 60 key users as multipliers, so that around 300 employees were ready for go-live.</p>
         <blockquote>While the engineers built the studio, I built the organisation around it.</blockquote>
+        <p class="mono" style="margin-top:14px;opacity:.75">organisation = who does what in the new studio, a training plan with 55 trainings from 40+ providers, 60 key users who pass it on, and reporting to top management</p>
       </div>
       <div class="rag" id="rag" aria-label="Programme status went from red to amber to green; 60 key users enabled about 300 employees">
         <div class="mono"><span>programme status</span><span>10 months</span></div>
@@ -476,14 +487,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       <p>Digital products from idea to three paying customers, about €15K a year, alongside my master's.</p>
     </div>
     <div class="row">
+      <span class="mono">2021 – 2023</span>
+      <h3>M.A. Digital Entrepreneurship<small>OTH Regensburg · focus MINT &amp; Business · grade 1.4</small></h3>
+      <p>Thesis: consumer-oriented product development in the digital entertainment industry, a model from observable consumer behaviour to a product's market readiness.</p>
+    </div>
+    <div class="row">
       <span class="mono">2019 – 2020</span>
       <h3>Zoom &amp; Insight TV<small>Amsterdam · marketing and media sales</small></h3>
       <p>Partnerships with TEDx, FIFA and Kobalt Music at Zoom. Sales support for 20+ TV shows in international distribution at Insight TV.</p>
     </div>
     <div class="row">
-      <span class="mono">2017 – 2023</span>
-      <h3>M.A. Digital Entrepreneurship<small>OTH Regensburg · grade 1.4 · plus B.A. European Business with Oxford Brookes</small></h3>
-      <p>In the master's I took a venture for a real problem from problem analysis to a full business case.</p>
+      <span class="mono">2017 – 2021</span>
+      <h3>B.A. European Business, double degree<small>OTH Regensburg (grade 1.8) &amp; Oxford Brookes University (grade 1.5)</small></h3>
+      <p>Focus on marketing, exchange year 2018–2019 at Oxford Brookes. Thesis: distribution and communication strategies of fashion companies and their effect on consumer behaviour.</p>
     </div>
   </div>
 </section>
@@ -513,9 +529,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     <div class="rv" style="transition-delay:.12s">
       <h3>education</h3>
       <ul class="certs">
-        <li>M.A. Digital Entrepreneurship<span class="mono">OTH Regensburg · 2023 · 1.4</span></li>
-        <li>B.A. European Business<span class="mono">Oxford Brookes · dual degree · 1.5</span></li>
-        <li>B.A. European Business Administration<span class="mono">OTH Regensburg · 2021 · 1.8</span></li>
+        <li>M.A. Digital Entrepreneurship<span class="mono">OTH Regensburg · 2021–2023 · 1.4</span></li>
+        <li>B.A. European Business, double degree<span class="mono">OTH Regensburg &amp; Oxford Brookes · 2017–2021 · 1.8 / 1.5</span></li>
       </ul>
     </div>
   </div>
@@ -531,7 +546,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       <div class="btns"><a class="btn or" href="mailto:lennart.schroff@gmail.com">write me an email →</a></div>
     </div>
     <ul class="want">
-      <li>role<span class="mono">founders associate · chief of staff</span></li>
+      <li>role<span class="mono">chief of staff · founders associate</span></li>
       <li>where<span class="mono">munich or remote</span></li>
       <li>from<span class="mono">January 2027</span></li>
     </ul>
@@ -587,14 +602,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 
   // capability map
   const groups = [
-    { k: 'sell',  a: -135, cap: '<b>Sell.</b> 71% pitch win rate, budgets from €20K to €800K, proposals written myself.',
-      sats: [['71%', 'win rate'], ['€800K', 'top budget'], ['in-house', 'proposals']] },
-    { k: 'build', a: -45,  cap: '<b>Build from zero.</b> A programme from scratch, digital products with paying customers, GEO Engine.',
+    { k: 'build', a: -135, cap: '<b>Build from zero.</b> A programme built from scratch, digital products with paying customers, GEO Engine.',
       sats: [['0 → 1', 'programme'], ['3', 'paying clients'], ['GEO', 'engine']] },
-    { k: 'AI',    a: 45,   cap: '<b>Make AI useful.</b> AI use case identification in 6+ promptathons, my own agents in Claude Code.',
+    { k: 'AI',    a: -45,  cap: '<b>Make AI useful.</b> AI use case identification in 6+ promptathons, my own agents in Claude Code.',
       sats: [['6+', 'promptathons'], ['150', 'people'], ['Claude', 'code']] },
-    { k: 'order', a: 135,  cap: '<b>Bring order.</b> A decision board with 5 senior stakeholders and 20+ departments, red to green in three months.',
-      sats: [['20+', 'departments'], ['⅓', 'faster'], ['3 mo', 'red → green']] }
+    { k: 'order', a: 45,   cap: '<b>Bring order.</b> A decision board with 5 senior stakeholders and 20+ departments, a programme from red to green in three months.',
+      sats: [['20+', 'departments'], ['⅓', 'faster'], ['3 mo', 'red → green']] },
+    { k: 'sell',  a: 135,  cap: '<b>Sell.</b> Proposals written myself, pitches at decision-maker level, budgets from €20K to €800K, 71% win rate.',
+      sats: [['€800K', 'top budget'], ['in-house', 'proposals'], ['71%', 'win rate']] }
   ];
   const svg = document.getElementById('mapsvg');
   const cx = 210, cy = 190, R = 92, r2 = 80;
@@ -632,8 +647,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     return { G, H };
   });
   const core = el('g', { class: 'core' }, svg);
-  el('circle', { cx, cy, r: 30 }, core);
-  const ct = el('text', { x: cx, y: cy + 5, 'text-anchor': 'middle' }, core); ct.textContent = 'you';
+  el('circle', { cx, cy, r: 27 }, core);
+  const ct = el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle' }, core); ct.textContent = 'lennart';
 
   const map = document.getElementById('map');
   const cap = document.getElementById('mapcap');
@@ -662,32 +677,46 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   show(0);
   if (!reduce) timer = setInterval(() => show((cur + 1) % groups.length), 3200);
 
-  // use-case funnel: 42 ideas narrow to 9 use cases and 3 picks
+  // use-case funnel: 27 ideas, 9 use cases, 3 worth doing (schematic)
   const fsvg = document.getElementById('funnelsvg');
-  const cols = [[60, 'ideas'], [180, 'use cases'], [300, 'worth doing']];
-  cols.forEach(c => {
-    el('line', { class: 'col', x1: c[0], y1: 18, x2: c[0], y2: 178 }, fsvg);
+  const X = { idea: [26, 44, 62], uc: 196, pk: 318 };
+  [[58, 'ideas'], [196, 'use cases'], [318, 'worth doing']].forEach(c => {
+    if (c[0] > 100) el('line', { class: 'col', x1: c[0], y1: 10, x2: c[0], y2: 178 }, fsvg);
     const t = el('text', { class: 'lbl', x: c[0], y: 200, 'text-anchor': 'middle' }, fsvg); t.textContent = c[1];
   });
-  const fd = [];
-  let seed = 7;
+  const rowY = j => 20 + j * 18.5;
+  const picks = [1, 4, 7], pickY = [52, 94, 136];
+  const curve = (x1, y1, x2, y2) => `M${x1} ${y1} C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+  const L1 = [], L2 = [], ideas = [], ucs = [], pks = [];
+  let seed = 11;
   const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for (let i = 0; i < 42; i++) {
-    const x0 = 22 + rnd() * 76, y0 = 22 + rnd() * 150;
-    fd.push(el('circle', { class: 'd', cx: x0, cy: y0, r: 3.6 }, fsvg));
-  }
+  const cloud = [];
+  for (let i = 0; i < 27; i++) cloud.push([16 + rnd() * 84, 14 + (i + rnd() * .9) * (166 / 27)]);
+  cloud.forEach((c, i) => {
+    const j = Math.floor(i / 3);
+    L1.push({ j, p: el('path', { class: 'ln', d: curve(c[0] + 4, c[1], X.uc - 5, rowY(j)), pathLength: 1 }, fsvg) });
+  });
+  picks.forEach((j, i) => L2.push(el('path', { class: 'ln hot', d: curve(X.uc + 5, rowY(j), X.pk - 7, pickY[i]), pathLength: 1 }, fsvg)));
+  cloud.forEach(c => ideas.push(el('circle', { class: 'n', cx: c[0], cy: c[1], r: 4 }, fsvg)));
+  for (let j = 0; j < 9; j++) ucs.push(el('circle', { class: 'n uc', cx: X.uc, cy: rowY(j), r: 4.5 }, fsvg));
+  pickY.forEach(y => pks.push(el('circle', { class: 'n pk', cx: X.pk, cy: y, r: 4.5 }, fsvg)));
+  const all = [...ideas, ...ucs, ...pks, ...L1.map(l => l.p), ...L2];
+  const T = [];
+  const later = (f, ms) => T.push(setTimeout(f, reduce ? 0 : ms));
+  function resetFunnel() { all.forEach(n => n.classList.remove('lit', 'dim', 'on')); }
   function runFunnel() {
-    fd.forEach((d, i) => {
-      setTimeout(() => {
-        if (i < 9) {
-          const y = 34 + i * 16.5;
-          d.setAttribute('cx', 180); d.setAttribute('cy', y); d.style.fill = '#d4d4d4';
-          if (i < 3) setTimeout(() => { d.setAttribute('cx', 300); d.setAttribute('cy', 70 + i * 34); d.setAttribute('r', 7); d.style.fill = '#f0703a'; }, 1500);
-        } else {
-          d.style.fill = '#3a3a3a';
-        }
-      }, reduce ? 0 : 400 + i * 25);
-    });
+    T.forEach(clearTimeout); T.length = 0; resetFunnel();
+    ideas.forEach((n, i) => later(() => n.classList.add('lit'), 100 + i * 28));
+    L1.forEach((l, i) => later(() => l.p.classList.add('on'), 1000 + l.j * 90 + (i % 3) * 30));
+    ucs.forEach((n, j) => later(() => n.classList.add('lit'), 1500 + j * 90));
+    later(() => {
+      ucs.forEach((n, j) => { if (!picks.includes(j)) n.classList.add('dim'); });
+      L1.forEach(l => { if (!picks.includes(l.j)) l.p.classList.add('dim'); });
+      ideas.forEach(n => n.classList.remove('lit'));
+    }, 2900);
+    L2.forEach((p, i) => later(() => p.classList.add('on'), 3200 + i * 180));
+    pks.forEach((n, i) => later(() => n.classList.add('lit'), 3800 + i * 180));
+    if (!reduce) later(runFunnel, 8500);
   }
 
   // 60 key users -> ~300 employees
