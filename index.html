@@ -359,6 +359,16 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 .flow li.me .mono{color:var(--or)}
 @media (max-width:600px){.flow li{grid-template-columns:1fr}.flow li small{text-align:left}}
 @media (prefers-reduced-motion:reduce){.flow::after{display:none}}
+
+/* share */
+.share{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px 30px;margin-top:40px;padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.share h3{font-size:clamp(22px,2.2vw,28px)}
+.share p{color:var(--mute);margin-top:6px;font-size:15.5px}
+.share-btns{display:flex;flex-wrap:wrap;gap:8px}
+.sb{font:500 14px var(--sans);min-height:42px;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--page);color:var(--fg);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;transition:border-color .2s,transform .2s var(--ease)}
+.sb:hover{border-color:var(--or);transform:translateY(-2px)}
+.sb-main{background:var(--or);border-color:var(--or);color:#fff}
+.sb.done{border-color:var(--or);color:var(--or)}
 /* contact portrait */
 .c-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch;margin:clamp(28px,4vw,48px) 0 44px}
 @media (max-width:860px){.c-wrap{grid-template-columns:1fr}.c-wrap .c-grid{order:-1}}
@@ -745,6 +755,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     <a href="https://www.linkedin.com/in/lennart-schroff-a85684174/"><span class="mono">linkedin</span>lennart-schroff ↗</a>
     <a href="resume.pdf"><span class="mono">résumé</span>download the PDF ↗</a>
   </div>
+  <div class="share rv" id="share">
+    <div>
+      <h3>know a founder who needs a chief of staff?</h3>
+      <p>Pass this page on. It takes one click.</p>
+    </div>
+    <div class="share-btns">
+      <button type="button" class="sb sb-main" data-share="native" hidden>share ↗</button>
+      <button type="button" class="sb" data-share="copy">copy link</button>
+      <a class="sb" data-share="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="sb" data-share="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="sb" data-share="email">email</a>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -806,6 +829,50 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       };
     }, 4200), 2400);
   }
+
+
+  // analytics (GoatCounter: no cookies, no personal data). Set the site code to turn it on.
+  const GC_CODE = '';
+  const track = (name, title) => { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'event/' + name, title: title || name, event: true }); };
+  if (GC_CODE) {
+    const sc = document.createElement('script');
+    sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+    sc.dataset.goatcounter = 'https://' + GC_CODE + '.goatcounter.com/count';
+    document.head.appendChild(sc);
+  }
+  // clicks worth knowing about
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href], button[data-share]');
+    if (!a) return;
+    const h = a.getAttribute('href') || '';
+    if (a.dataset.share) track('share-' + a.dataset.share, 'share: ' + a.dataset.share);
+    else if (h.startsWith('mailto:')) track('click-email', 'clicked email');
+    else if (h.includes('linkedin.com/in/')) track('click-linkedin', 'opened LinkedIn profile');
+    else if (h.endsWith('resume.pdf')) track('click-resume', 'opened résumé');
+    else if (h.includes('/geo-engine/')) track('click-demo', 'opened GEO Engine demo');
+    else if (h.includes('github.com')) track('click-github', 'opened GitHub');
+  });
+
+  // share
+  const PAGE = 'https://lennartschroff.github.io/portfolio/';
+  const shareUrl = src => PAGE + '?utm_source=' + src;
+  const shareText = 'Lennart Schroff is looking for a chief of staff or founders associate role. Worth a look:';
+  const sh = document.getElementById('share');
+  const set = (k, href) => { const x = sh.querySelector('[data-share="' + k + '"]'); x.href = href; };
+  set('linkedin', 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl('share-linkedin')));
+  set('whatsapp', 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + shareUrl('share-whatsapp')));
+  set('email', 'mailto:?subject=' + encodeURIComponent('Worth a look: Lennart Schroff') + '&body=' + encodeURIComponent(shareText + '\n\n' + shareUrl('share-email')));
+  const nat = sh.querySelector('[data-share="native"]');
+  if (navigator.share) {
+    nat.hidden = false;
+    nat.addEventListener('click', () => navigator.share({ title: 'Lennart Schroff', text: shareText, url: shareUrl('share-native') }).catch(() => {}));
+  }
+  const cp = sh.querySelector('[data-share="copy"]');
+  cp.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(shareUrl('share-copy')); cp.textContent = 'copied ✓'; cp.classList.add('done'); }
+    catch { cp.textContent = shareUrl('share-copy'); }
+    setTimeout(() => { cp.textContent = 'copy link'; cp.classList.remove('done'); }, 2200);
+  });
 
   // rotating target role in the hero
   const roleEl = document.getElementById('role');
