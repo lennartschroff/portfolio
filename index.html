@@ -75,6 +75,9 @@ nav ul a:hover,nav ul a.on{color:var(--fg);background:var(--surface2)}
 .slab-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.3)}
 .status{display:inline-flex;align-items:center;gap:8px}
 .status b{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 2s infinite}
+.seek{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:5px 12px 5px 9px}
+.seek svg{flex:none;width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;animation:scan 3.2s ease-in-out infinite;transform-origin:10px 10px}
+@keyframes scan{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(2px,-1px) rotate(-8deg)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px) rotate(6deg)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
 .map{margin-top:clamp(24px,3vw,40px)}
@@ -312,7 +315,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   <div class="slab" id="slab">
     <div class="slab-top mono">
       <span>lennart schroff · innovation &amp; AI consultant · munich</span>
-      <span class="status"><b></b>chief of staff · founders associate · from Jan 2027</span>
+      <span class="status seek"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>looking for: chief of staff or founders associate · from Jan 2027</span>
     </div>
     <div class="hero-grid">
       <div>
@@ -424,7 +427,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
         <p>When I joined in October 2025, the programme was red and the roles were still undefined. I set up the structure anyway, planned on a rolling basis and coordinated with the system integrator. By January 2026 it was green.</p>
         <p>I trained 60 key users as multipliers, so that around 300 employees were ready for go-live.</p>
         <blockquote>While the engineers built the studio, I built the organisation around it.</blockquote>
-        <p class="mono" style="margin-top:14px;opacity:.75">organisation = who does what in the new studio, a training plan with 55 trainings from 40+ providers, 60 key users who pass it on, and reporting to top management</p>
+        <p class="mono" style="margin-top:14px;opacity:.75">organisation = a training plan with 55 trainings from 40+ providers, advice on who goes into which training, 60 key users who pass it on, and reporting to top management</p>
       </div>
       <div class="rag" id="rag" aria-label="Programme status went from red to amber to green; 60 key users enabled about 300 employees">
         <div class="mono"><span>programme status</span><span>10 months</span></div>
@@ -546,7 +549,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       <div class="btns"><a class="btn or" href="mailto:lennart.schroff@gmail.com">write me an email →</a></div>
     </div>
     <ul class="want">
-      <li>role<span class="mono">chief of staff · founders associate</span></li>
+      <li>looking for<span class="mono">chief of staff · founders associate</span></li>
       <li>where<span class="mono">munich or remote</span></li>
       <li>from<span class="mono">January 2027</span></li>
     </ul>
