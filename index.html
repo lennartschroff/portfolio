@@ -620,28 +620,28 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     <div class="bld-txt">
       <span class="mono">example · GEO Engine on GitHub</span>
       <h3>I set AI up like a small team: clear roles, written rules, and I stay the one who decides.</h3>
-      <p>GEO Engine is built and maintained by 8 agents that run on GitHub. One proposes ideas every morning, one builds approved issues, one reviews every pull request, one resolves conflicts, one writes content every week. I read, answer in plain words and merge.</p>
-      <div class="bld-sub mono">brakes i built in</div>
+      <p>GEO Engine is built and maintained by 8 agents that run on GitHub. One proposes ideas every morning, one builds approved issues, one reviews every pull request, one resolves conflicts, one writes content every week. I set the priorities, review the work and decide what ships.</p>
+      <div class="bld-sub mono">guardrails</div>
       <ul class="bld-list">
         <li>nothing gets built without my approval</li>
-        <li>agents can't merge, only green checks reach main</li>
-        <li>no new work while 3 pull requests wait for me</li>
-        <li>a spending cap; bigger runs need my yes</li>
+        <li>agents can't merge; only changes with passing tests reach main</li>
+        <li>work pauses while 3 pull requests await review</li>
+        <li>a spending cap; larger runs need my sign-off</li>
       </ul>
-      <div class="bld-sub mono">my habits</div>
+      <div class="bld-sub mono">principles</div>
       <ul class="bld-list">
-        <li>rules in writing first: one CLAUDE.md every agent follows</li>
-        <li>the cheap model where it's good enough, the strong one only for writing</li>
-        <li>change a prompt only with an evaluation before and after</li>
+        <li>rules in writing first: one CLAUDE.md that every agent follows</li>
+        <li>the smallest model that does the job; the strongest only where quality shows</li>
+        <li>prompt changes are measured: an evaluation before and after</li>
       </ul>
     </div>
     <ol class="flow" aria-label="How a change moves through the agents">
-      <li><span class="mono">06:00 · daily</span><b>proposal agent</b><small>up to 3 ideas, each with a spec</small></li>
-      <li class="me"><span class="mono">me</span><b>"passt"</b><small>I approve what gets built</small></li>
-      <li><span class="mono">every 2 h</span><b>build agent</b><small>own branch, opens a pull request</small></li>
-      <li><span class="mono">automatic</span><b>checks</b><small>Python, JavaScript and browser tests</small></li>
-      <li><span class="mono">every pull request</span><b>review agent</b><small>what it does, risks, a recommendation</small></li>
-      <li class="me"><span class="mono">me</span><b>"merge"</b><small>only I ship to main</small></li>
+      <li><span class="mono">agent · daily 06:00</span><b>proposals</b><small>up to 3 ideas, each with a written spec</small></li>
+      <li class="me"><span class="mono">me</span><b>approval</b><small>I decide what gets built</small></li>
+      <li><span class="mono">agent · every 2 h</span><b>build</b><small>own branch, opens a pull request</small></li>
+      <li><span class="mono">CI · every change</span><b>tests</b><small>Python, JavaScript and browser tests</small></li>
+      <li><span class="mono">agent · every pull request</span><b>review</b><small>rule check, risks, a recommendation</small></li>
+      <li class="me"><span class="mono">me</span><b>release</b><small>only I merge to main</small></li>
     </ol>
   </div>
 </section>
