@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lennart Schroff | Programmes, AI enablement, building from scratch</title>
-<meta name="claude:search" content="A one-page personal portfolio with a bold orange hero, project case studies with key figures, a career timeline, skills, certificates and contact links. Visitors scroll through the work and background and can switch between light and dark mode. Similar to a personal website or online CV.">
-<meta name="description" content="Lennart Schroff, innovation and AI consultant in Munich: enablement programmes, AI promptathons, international innovation projects and tools built with Claude Code.">
+<title>Lennart Schroff | Innovation &amp; AI consultant</title>
+<meta name="claude:search" content="A one-page personal portfolio with a bold orange hero, working principles, a sales process, a grid of project topics, case studies with key figures, a career timeline, skills, certificates and contact links. Visitors scroll through the work and background and can switch between light and dark mode. Similar to a personal website or online CV.">
+<meta name="description" content="Lennart Schroff, innovation and AI consultant in Munich. First the real problem, then what solves it: AI enablement, innovation strategy, proposals and pitches, programmes and tools built with Claude Code.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lennart Schroff | I build the organisation around new technology">
-<meta property="og:description" content="Programmes, AI enablement and tools built with Claude Code. Munich.">
+<meta property="og:title" content="Lennart Schroff | First the real problem, then what solves it">
+<meta property="og:description" content="Innovation and AI consultant in Munich: AI enablement, innovation strategy, proposals and pitches, tools built with Claude Code.">
 <meta name="theme-color" content="#e2561c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -221,6 +221,45 @@ footer{border-top:1px solid var(--line);margin-top:70px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px 0;color:var(--mute)}
 footer a{text-decoration:none}footer a:hover{color:var(--or)}
 
+/* principles */
+.princ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.princ{grid-template-columns:1fr}}
+.princ .cell h3{font-size:clamp(24px,2.4vw,30px)}
+.princ .cell .big{font-size:64px;margin-bottom:22px}
+.lead-q{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.04em;line-height:1.12;font-weight:500;max-width:28ch;margin-bottom:clamp(30px,4vw,48px)}
+.lead-q em{font-style:normal;color:var(--or)}
+
+/* sales steps */
+.sales{background:var(--ink);color:var(--ink-fg);border-radius:10px;padding:clamp(24px,4vw,56px)}
+.sales .shead h2{color:var(--ink-fg)}
+.sales .shead .mono{color:var(--ink-mute)}
+.sales p.intro{color:var(--ink-mute);max-width:62ch;margin:-10px 0 34px;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink-line)}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.step{padding:22px 22px 6px 0;position:relative}
+.step+.step{padding-left:22px;border-left:1px solid var(--ink-line)}
+@media (max-width:900px){.step:nth-child(3){border-left:0;padding-left:0}.step:nth-child(n+3){border-top:1px solid var(--ink-line)}}
+@media (max-width:560px){.step+.step{border-left:0;padding-left:0;border-top:1px solid var(--ink-line)}}
+.step .mono{color:var(--or-hi)}
+.step h3{font-size:24px;letter-spacing:-.03em;line-height:1.1;margin:10px 0 10px}
+.step p{color:var(--ink-mute);font-size:15.5px}
+.sales .nums{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px}
+@media (max-width:700px){.sales .nums{grid-template-columns:1fr}}
+.sales .nums strong{color:var(--or-hi)}
+
+/* topics */
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.topics{grid-template-columns:1fr}}
+.topic{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--surface);transition:transform .35s var(--ease),border-color .35s}
+.topic:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--or) 40%,var(--line))}
+.topic .mono{color:var(--mute)}
+.topic h3{font-size:22px;letter-spacing:-.03em;line-height:1.12;margin:10px 0 8px}
+.topic p{color:var(--mute);font-size:15.5px}
+.sectors{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;align-items:center}
+.sectors .mono{color:var(--mute);margin-right:6px}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .hero h1 .w>span{transform:none}
@@ -229,14 +268,16 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 </style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to content</a>
+<a class="skip" href="#how">Skip to content</a>
 <div id="progress"></div>
 
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="Lennart Schroff, back to top">ls<i>.</i></a>
   <ul>
-    <li class="hide-m"><a href="#work">work</a></li>
     <li class="hide-m"><a href="#how">how i work</a></li>
+    <li class="hide-m"><a href="#sales">sales</a></li>
+    <li class="hide-m"><a href="#topics">topics</a></li>
+    <li class="hide-m"><a href="#work">work</a></li>
     <li class="hide-m"><a href="#background">background</a></li>
     <li class="hide-m"><a href="#skills">skills</a></li>
     <li class="hide-m"><a href="#contact">contact</a></li>
@@ -252,47 +293,47 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 <header class="hero wrap">
   <div class="slab" id="slab">
     <div class="slab-top mono">
-      <span>lennart schroff · innovation &amp; AI enablement</span>
+      <span>lennart schroff · innovation &amp; AI consultant</span>
       <span class="status"><b></b>open to new roles · from Jan 2027 · munich</span>
     </div>
     <div class="hero-grid">
       <div>
-        <h1 aria-label="I build the organisation around new technology.">
-          <span class="w"><span style="animation-delay:.05s">i</span></span> <span class="w"><span style="animation-delay:.1s">build</span></span> <span class="w"><span style="animation-delay:.15s">the</span></span>
-          <span class="w"><span style="animation-delay:.2s"><em>organisation</em></span></span>
-          <span class="w"><span style="animation-delay:.25s">around</span></span> <span class="w"><span style="animation-delay:.3s">new</span></span>
-          <span class="w"><span style="animation-delay:.35s">technology.</span></span>
+        <h1 aria-label="First the real problem. Then what solves it.">
+          <span class="w"><span style="animation-delay:.05s">first</span></span> <span class="w"><span style="animation-delay:.1s">the</span></span>
+          <span class="w"><span style="animation-delay:.15s"><em>real</em></span></span> <span class="w"><span style="animation-delay:.2s"><em>problem.</em></span></span>
+          <span class="w"><span style="animation-delay:.25s">then</span></span> <span class="w"><span style="animation-delay:.3s">what</span></span>
+          <span class="w"><span style="animation-delay:.35s">solves</span></span> <span class="w"><span style="animation-delay:.4s">it.</span></span>
         </h1>
-        <p class="lede">Innovation and AI consultant in Munich. I run programmes that need structure before anyone has defined the roles, get teams to actually use AI, and build my own tools with Claude Code.</p>
+        <p class="lede">I'm an innovation and AI consultant in Munich. Clients usually come with a request. I look for the problem underneath it, then shape the project, sell it and deliver it: AI enablement, innovation strategy, programmes and my own tools built with Claude Code.</p>
       </div>
       <div class="flow" aria-hidden="true">
         <div class="mono"><span>fig. 1 · how i work</span><span>schematic</span></div>
-        <svg viewBox="0 0 300 190">
+        <svg viewBox="0 0 300 200">
           <g stroke="rgba(255,255,255,.75)" stroke-width="1.4" fill="none">
-            <path class="dash" d="M62 40 H238"/>
-            <path class="dash" d="M150 52 V88"/>
-            <path class="dash" d="M150 120 V150"/>
-            <path class="dash" d="M62 52 Q62 104 112 104"/>
-            <path class="dash" d="M238 52 Q238 104 188 104"/>
+            <path class="dash" d="M150 34 V60"/>
+            <path class="dash" d="M150 96 V122"/>
+            <path class="dash" d="M150 152 V172"/>
           </g>
-          <g fill="#fff"><circle cx="62" cy="40" r="5"/><circle cx="238" cy="40" r="5"/><circle cx="150" cy="40" r="5"/></g>
-          <text class="lbl" x="62" y="20" text-anchor="middle">tech</text><text class="sub" x="62" y="31" text-anchor="middle">studio · ai · tools</text>
-          <text class="lbl" x="150" y="20" text-anchor="middle">plan</text><text class="sub" x="150" y="31" text-anchor="middle">rolling</text>
-          <text class="lbl" x="238" y="20" text-anchor="middle">people</text><text class="sub" x="238" y="31" text-anchor="middle">roles · teams</text>
-          <rect x="112" y="88" width="76" height="32" rx="5" fill="#fff"/>
-          <text x="150" y="108" text-anchor="middle" style="font:600 11px var(--mono);fill:#e2561c">structure</text>
-          <rect x="100" y="150" width="100" height="30" rx="15" fill="none" stroke="#fff" stroke-width="1.4"/>
-          <text class="lbl" x="150" y="169" text-anchor="middle">go-live ✓</text>
+          <rect x="95" y="8" width="110" height="26" rx="13" fill="none" stroke="#fff" stroke-width="1.4"/>
+          <text class="lbl" x="150" y="25" text-anchor="middle">the request</text>
+          <text class="sub" x="14" y="18">"we need</text><text class="sub" x="14" y="30">AI training"</text>
+          <rect x="85" y="60" width="130" height="36" rx="6" fill="#fff"/>
+          <text x="150" y="83" text-anchor="middle" style="font:600 11.5px var(--mono);fill:#e2561c">the real problem</text>
+          <text class="sub" x="226" y="76">listen,</text><text class="sub" x="226" y="88">ask, dig</text>
+          <rect x="78" y="122" width="144" height="30" rx="6" fill="none" stroke="#fff" stroke-width="1.4"/>
+          <text class="lbl" x="150" y="141" text-anchor="middle">shape · sell · build</text>
+          <rect x="105" y="172" width="90" height="26" rx="13" fill="none" stroke="#fff" stroke-width="1.4"/>
+          <text class="lbl" x="150" y="189" text-anchor="middle">it works ✓</text>
         </svg>
       </div>
     </div>
     <div class="kpis">
       <div><strong data-count="15" data-suffix="+">15+</strong>international client projects, with budgets of up to €800K</div>
-      <div><strong data-count="300" data-prefix="~">~300</strong>employees enabled for a new broadcast studio in top-tier football</div>
-      <div><strong data-count="150">150</strong>participants at my largest AI promptathon, out of 6+ events</div>
+      <div><strong data-count="71" data-suffix="%">71%</strong>win rate, from the first proposal to the pitch</div>
+      <div><strong data-count="6" data-suffix="+">6+</strong>AI promptathons and workshops, with up to 150 participants</div>
     </div>
     <div class="btns">
-      <a class="btn" href="#work">see the work ↓</a>
+      <a class="btn" href="#how">how i work ↓</a>
       <a class="btn ghost" href="#contact">get in touch</a>
       <a class="btn ghost" href="resume.pdf">résumé (PDF) ↗</a>
     </div>
@@ -300,67 +341,99 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 </header>
 
 <div class="marquee wrap" aria-hidden="true"><div class="track">
-  <span>programme management</span><span>AI enablement</span><span>Claude Code</span><span>trainings &amp; workshops</span><span>innovation management</span><span>stakeholder management</span><span>GEO / AI search</span>
-  <span>programme management</span><span>AI enablement</span><span>Claude Code</span><span>trainings &amp; workshops</span><span>innovation management</span><span>stakeholder management</span><span>GEO / AI search</span>
+  <span>AI enablement</span><span>innovation strategy</span><span>proposals &amp; pitches</span><span>design sprints</span><span>Claude Code</span><span>programme management</span><span>crowdfunding campaigns</span><span>stakeholder management</span>
+  <span>AI enablement</span><span>innovation strategy</span><span>proposals &amp; pitches</span><span>design sprints</span><span>Claude Code</span><span>programme management</span><span>crowdfunding campaigns</span><span>stakeholder management</span>
 </div></div>
+
+<!-- HOW I WORK -->
+<section id="how" class="wrap">
+  <div class="shead rv"><h2>how i work</h2><span class="mono">the way i approach things</span></div>
+  <p class="lead-q rv">The first request is rarely the real one. <em>"We need an AI training"</em> often means a team that doesn't yet know where AI would actually help.</p>
+  <div class="princ">
+    <div class="cell rv">
+      <span class="big">01</span>
+      <h3>understand the problem underneath</h3>
+      <p>Before I write a proposal or plan a workshop, I want to know what is really going on: who decides, what has been tried, where it gets stuck. That is where the right project comes from.</p>
+    </div>
+    <div class="cell rv" style="transition-delay:.06s">
+      <span class="big">02</span>
+      <h3>structure before the playbook exists</h3>
+      <p>I'd rather be in the room while everything is still being decided. Roles, plans and reporting come first, then a project or programme can run, even when nobody has set it up before.</p>
+    </div>
+    <div class="cell rv">
+      <span class="big">03</span>
+      <h3>talk to the people who decide</h3>
+      <p>I negotiate directly with decision-makers and keep business units, senior stakeholders and project teams aligned, from client executives to a weekly decision board with 20+ departments.</p>
+    </div>
+    <div class="cell rv" style="transition-delay:.06s">
+      <span class="big">04</span>
+      <h3>build it myself</h3>
+      <p>What I enjoy most is shaping how things work and building them from scratch. Today that often means my own agents, workflows and tools, built almost entirely in Claude Code.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SALES -->
+<section id="sales" class="wrap">
+  <div class="sales rv">
+    <div class="shead"><h2>how i sell</h2><span class="mono">from first call to closure</span></div>
+    <p class="intro">At HYVE I run acquisition on my own, from the first conversation to the pitch, and I write most proposals myself. For me selling is the same work as consulting: understand the problem well enough that the proposal already shows the way to solve it.</p>
+    <div class="steps">
+      <div class="step"><span class="mono">step 1</span><h3>listen</h3><p>Presales conversations to find out what the client actually needs and who has to say yes.</p></div>
+      <div class="step"><span class="mono">step 2</span><h3>write the proposal</h3><p>A concept that answers the real problem, with scope, team, timeline and budget. Written largely in-house, by me.</p></div>
+      <div class="step"><span class="mono">step 3</span><h3>pitch</h3><p>Presenting and negotiating directly at decision-maker level.</p></div>
+      <div class="step"><span class="mono">step 4</span><h3>deliver</h3><p>I stay on the project: stakeholder alignment, delivery and closure, with the team I put together.</p></div>
+    </div>
+    <div class="nums">
+      <div><strong data-count="71" data-suffix="%">71%</strong>pitch win rate</div>
+      <div><strong>€20K–800K</strong>project budgets</div>
+      <div><strong>2–12</strong>people per project team</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section id="topics" class="wrap">
+  <div class="shead rv"><h2>what i've worked on<sup>12</sup></h2><span class="mono">topics since 2019</span></div>
+  <div class="topics">
+    <div class="topic rv"><span class="mono">HYVE · AI</span><h3>AI promptathons</h3><p>6+ events with 25–150 people for insurance, pharma and public-sector clients, from industry-specific use cases to a plan for putting them into practice.</p></div>
+    <div class="topic rv"><span class="mono">HYVE · strategy</span><h3>where to invest in innovation</h3><p>Setting priorities with business units on which innovation topics deserve budget, then delivering the work that followed.</p></div>
+    <div class="topic rv"><span class="mono">HYVE · methods</span><h3>design sprints &amp; ideation</h3><p>Sprints and ideation formats that take a team from an open question to something they can test.</p></div>
+    <div class="topic rv"><span class="mono">HYVE · research</span><h3>research projects</h3><p>Research projects that give clients a solid basis before they decide where to go next.</p></div>
+    <div class="topic rv"><span class="mono">HYVE · launch</span><h3>crowdfunding campaigns</h3><p>Campaigns that test whether people actually want a product before it is built.</p></div>
+    <div class="topic rv"><span class="mono">HYVE · assessment</span><h3>innovation process assessments</h3><p>Looking at how a company innovates today and where the process gets stuck.</p></div>
+    <div class="topic rv"><span class="mono">HYVE · programme</span><h3>enablement for a broadcast studio</h3><p>A 10-month programme in top-tier football, built from scratch: 60 key users trained as multipliers, ~300 employees ready for go-live.</p></div>
+    <div class="topic rv"><span class="mono">[bu:st] · automotive</span><h3>decision board &amp; change requests</h3><p>Led a brand's decision board with 5 senior stakeholders and 20+ departments. ~300 change requests scoped, turnaround about a third faster.</p></div>
+    <div class="topic rv"><span class="mono">HYVE · AI search</span><h3>GEO workflow</h3><p>A workflow in Claude Code that shows how a company appears in ChatGPT, Claude and Gemini.</p></div>
+    <div class="topic rv"><span class="mono">freelance · products</span><h3>digital products from scratch</h3><p>Courses, websites and e-commerce built from idea to three paying clients, alongside my master's.</p></div>
+    <div class="topic rv"><span class="mono">Zoom · partnerships</span><h3>TEDx, FIFA, Kobalt Music</h3><p>Partnerships with international brands as part of events, campaigns and demand generation during Zoom's growth phase.</p></div>
+    <div class="topic rv"><span class="mono">Insight TV · media sales</span><h3>TV shows for global markets</h3><p>Sales support for 20+ shows in international distribution, with preparation for NATPE, MIPCOM and SPORTEL.</p></div>
+  </div>
+  <div class="sectors rv"><span class="mono">industries</span><div class="chips"><span>pharma</span><span>insurance</span><span>media</span><span>industrial &amp; consumer goods</span><span>education</span><span>public sector</span><span>automotive</span><span>sports broadcasting</span></div></div>
+</section>
 
 <!-- WORK -->
 <section id="work" class="wrap">
-  <div class="shead rv"><h2>the work<sup>05</sup></h2><span class="mono">programmes · innovation · ai · building</span></div>
-
+  <div class="shead rv"><h2>selected work<sup>04</sup></h2><span class="mono">a closer look</span></div>
   <div class="cases">
 
-    <article class="case feature rv">
-      <div>
-        <span class="tag mono"><span class="no">01</span><span>HYVE</span><span>·</span><span>enablement programme</span><span>·</span><span>10 months from Oct 2025</span></span>
-        <h3>a new broadcast studio in top-tier football</h3>
-        <p>A 10-month enablement programme for a newly built broadcast studio, built and run from scratch. When I joined in October 2025, the programme was red and the roles were still undefined. I set up the structure anyway, planned on a rolling basis and coordinated with the system integrator.</p>
-        <p>By January 2026 the programme was green. I trained 60 key users and set up a multiplier model, so that around 300 employees were ready for go-live: 55 trainings from more than 40 providers, with regular reporting to top management.</p>
-        <blockquote>While the engineers built the studio, I built the organisation around it.</blockquote>
-      </div>
-      <div>
-        <div class="nums">
-          <div><strong>red → green</strong>within three months</div>
-          <div><strong data-count="60">60</strong>key users trained as multipliers</div>
-          <div><strong data-count="300" data-prefix="~">~300</strong>employees ready for go-live</div>
-        </div>
-        <div class="rag" aria-label="Programme status went from red to amber to green">
-          <div class="mono"><span>programme status</span><span>10 months</span></div>
-          <div class="rag-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="rag-legend mono"><span>oct 2025</span><span>jan 2026 · green</span><span>go-live</span></div>
-        </div>
-      </div>
-    </article>
-
     <article class="case rv">
       <div>
-        <span class="tag mono"><span class="no">02</span><span>HYVE Innovate</span><span>·</span><span>innovation consultant / project manager</span><span>·</span><span>Apr 2024 – now</span></span>
-        <h3>international innovation projects</h3>
-        <p>15+ international client projects in innovation and transformation, from proposal and pitch to delivery and closure, across pharma, insurance, media, industrial and consumer goods, education and the public sector.</p>
-        <p>I usually put together and led the project teams myself, with 2 to 12 people, and negotiated directly at decision-maker level. On the side I built a GEO workflow in Claude Code that shows how HYVE appears in AI search.</p>
-      </div>
-      <div class="nums">
-        <div><strong data-count="15" data-suffix="+">15+</strong>international client projects</div>
-        <div><strong data-count="800" data-prefix="€" data-suffix="K">€800K</strong>largest project budget</div>
-        <div><strong data-count="71" data-suffix="%">71%</strong>win rate, from proposal to pitch</div>
-      </div>
-    </article>
-
-    <article class="case rv">
-      <div>
-        <span class="tag mono"><span class="no">03</span><span>HYVE Innovate</span><span>·</span><span>AI enablement</span><span>·</span><span>Claude &amp; ChatGPT</span></span>
+        <span class="tag mono"><span class="no">01</span><span>HYVE Innovate</span><span>·</span><span>AI enablement</span><span>·</span><span>Claude &amp; ChatGPT</span></span>
         <h3>AI promptathons</h3>
-        <p>I designed and led more than six AI promptathons and innovation workshops with Claude and ChatGPT for insurance, pharma and public-sector clients. Each one started with use cases specific to the client's industry and ended with a plan to put them into practice.</p>
+        <p>Many companies start with "we should do something with AI". In the promptathons I designed and led, teams work on use cases from their own industry with Claude and ChatGPT, and leave with a plan for which ones to put into practice.</p>
+        <p>More than six events so far, with 25 to 150 participants, for insurance, pharma and public-sector clients.</p>
       </div>
       <div class="nums">
         <div><strong data-count="6" data-suffix="+">6+</strong>promptathons and workshops</div>
         <div><strong>25–150</strong>participants per event</div>
+        <div><strong>3</strong>sectors: insurance, pharma, public</div>
       </div>
     </article>
 
     <article class="case rv">
       <div>
-        <span class="tag mono"><span class="no">04</span><span>[bu:st] group</span><span>·</span><span>project consultant</span><span>·</span><span>Sep 2023 – Mar 2024</span></span>
+        <span class="tag mono"><span class="no">02</span><span>[bu:st] group</span><span>·</span><span>project consultant</span><span>·</span><span>Sep 2023 – Mar 2024</span></span>
         <h3>a decision board in the automotive industry</h3>
         <p>For an international automotive group I led the decision-making board of one of its brands: 5 senior stakeholders and more than 20 sub-departments, around 100 people in total. In agile sprints I scoped around 300 technical change requests for a vehicle product area.</p>
         <p>With clean handoffs and precise scoping, change requests went through about a third faster. I'm not an engineer by training. This is where I learned to get into technical topics quickly.</p>
@@ -374,9 +447,29 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 
     <article class="case rv">
       <div>
-        <span class="tag mono"><span class="no">05</span><span>side project</span><span>·</span><span>Claude Code</span><span>·</span><span>2026</span></span>
+        <span class="tag mono"><span class="no">03</span><span>HYVE Innovate</span><span>·</span><span>enablement programme</span><span>·</span><span>10 months</span></span>
+        <h3>a new broadcast studio in top-tier football</h3>
+        <p>When I joined in October 2025, the programme was red and the roles were still undefined. I set up the structure anyway, planned on a rolling basis and coordinated with the system integrator. By January 2026 it was green.</p>
+        <p>I trained 60 key users as multipliers, so that around 300 employees were ready for go-live.</p>
+      </div>
+      <div>
+        <div class="nums">
+          <div><strong>red → green</strong>within three months</div>
+          <div><strong data-count="300" data-prefix="~">~300</strong>employees ready for go-live</div>
+        </div>
+        <div class="rag" aria-label="Programme status went from red to amber to green">
+          <div class="mono"><span>programme status</span><span>10 months</span></div>
+          <div class="rag-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="rag-legend mono"><span>oct 2025</span><span>jan 2026 · green</span><span>go-live</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="case rv">
+      <div>
+        <span class="tag mono"><span class="no">04</span><span>side project</span><span>·</span><span>Claude Code</span><span>·</span><span>2026</span></span>
         <h3>GEO Engine</h3>
-        <p>A tool that checks whether ChatGPT, Claude and Gemini mention a brand, shows which sources they cite, audits the brand's website and helps write content that assistants can cite. I designed it and built it with Claude Code.</p>
+        <p>More and more people ask an AI assistant instead of a search engine. GEO Engine checks whether ChatGPT, Claude and Gemini mention a brand, shows which sources they cite, audits the brand's website and helps write content that assistants can cite. I designed it and built it with Claude Code.</p>
         <div class="btns"><a class="btn or" href="https://lennartschroff.github.io/geo-engine/">try the live demo ↗</a><a class="more" href="https://github.com/lennartschroff/geo-engine">view on GitHub ↗</a></div>
       </div>
       <div>
@@ -392,28 +485,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   </div>
 </section>
 
-<!-- HOW I WORK -->
-<section id="how" class="wrap">
-  <div class="shead rv"><h2>how i work</h2><span class="mono">3 things i do best</span></div>
-  <div class="grid3">
-    <div class="cell rv">
-      <span class="big">01</span>
-      <h3>structure before the playbook exists</h3>
-      <p>I'd rather be in the room while everything is still being decided. Roles, plans and reporting come first, then the programme can run.</p>
-    </div>
-    <div class="cell rv" style="transition-delay:.08s">
-      <span class="big">02</span>
-      <h3>AI that teams actually use</h3>
-      <p>Promptathons and workshops that start from real use cases, and my own agents and workflows, built almost entirely in Claude Code.</p>
-    </div>
-    <div class="cell rv" style="transition-delay:.16s">
-      <span class="big">03</span>
-      <h3>building from scratch</h3>
-      <p>What I enjoy most is shaping how things work and building them from scratch: digital products as a freelancer during my master's, a programme nobody had set up yet, my own tools.</p>
-    </div>
-  </div>
-</section>
-
 <!-- BACKGROUND -->
 <section id="background" class="wrap">
   <div class="shead rv"><h2>background</h2><span class="mono">munich · german native · english C1/C2</span></div>
@@ -421,7 +492,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     <div class="row now">
       <span class="mono">Apr 2024 – now</span>
       <h3>Innovation Consultant / Project Manager<small>HYVE Innovate · Munich</small></h3>
-      <p>15+ international client projects with budgets up to €800K, 71% win rate from proposal to pitch, a 10-month enablement programme for a broadcast studio in top-tier football, 6+ AI promptathons.</p>
+      <p>15+ international client projects with budgets up to €800K across pharma, insurance, media, industry, education and the public sector. Acquisition from proposal to pitch with a 71% win rate, AI promptathons, innovation strategy, design sprints and an enablement programme.</p>
     </div>
     <div class="row">
       <span class="mono">Sep 2023 – Mar 2024</span>
