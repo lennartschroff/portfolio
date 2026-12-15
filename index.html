@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lennart Schroff | Innovation &amp; AI consultant</title>
-<meta name="claude:search" content="A one-page personal portfolio aimed at startup founders: a bold orange hero with an interactive map of skills and proof points, four capability cards, a first-90-days plan, three case studies with animated visuals, a career timeline and a contact section with a half photo, half dot-drawn portrait. Visitors hover the map, scroll through the work and can switch between light and dark mode. Similar to a personal website or online CV.">
+<meta name="claude:search" content="A one-page personal portfolio aimed at startup founders: a bold orange hero with an interactive map of skills and proof points, four capability cards, a first-90-days plan, an animated flow of the AI agents behind a side project, three case studies with animated visuals, a career timeline and a contact section with a half photo, half dot-drawn portrait. Visitors hover the map, scroll through the work and can switch between light and dark mode. Similar to a personal website or online CV.">
 <meta name="description" content="Lennart Schroff, innovation and AI consultant in Munich, looking for a chief of staff or founders associate role from January 2027: sales with a 71% win rate, programmes built from scratch, AI use case identification and tools built with Claude Code.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lennart Schroff | In the room while it's still being decided">
@@ -51,7 +51,8 @@ body{font-family:var(--sans);background:var(--page);color:var(--fg);line-height:
 a{color:inherit}
 .wrap{width:var(--wrap);margin-inline:auto}
 .mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
-h1,h2,h3{letter-spacing:-.045em;line-height:.95;font-weight:600}
+h1,h2,h3{letter-spacing:-.04em;word-spacing:.08em;line-height:.95;font-weight:600}
+h3{letter-spacing:-.03em;line-height:1.05}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--fg);color:var(--page);padding:8px 12px;border-radius:6px}
 :focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:4px}
 
@@ -66,6 +67,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 nav ul{display:flex;gap:4px;list-style:none;align-items:center;font-size:15px}
 nav ul a{text-decoration:none;color:var(--mute);padding:7px 11px;border-radius:7px;transition:color .2s,background .2s}
 nav ul a:hover,nav ul a.on{color:var(--fg);background:var(--surface2)}
+nav ul a.cta{margin-left:6px;background:var(--or);color:#fff;font-weight:500}
+nav ul a.cta:hover{background:var(--or);color:#fff;filter:brightness(1.08)}
 #theme{width:40px;height:40px;margin-left:8px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--fg);cursor:pointer;display:grid;place-items:center;transition:transform .4s var(--ease)}
 #theme:hover{transform:rotate(180deg)}
 #theme svg{width:17px;height:17px}
@@ -91,7 +94,7 @@ nav ul a:hover,nav ul a.on{color:var(--fg);background:var(--surface2)}
 .map{margin-top:clamp(24px,3vw,40px)}
 @media (max-width:940px){.hero-grid{grid-template-columns:1fr}}
 .hero h1{font-size:clamp(44px,6.6vw,98px);max-width:11ch;margin:clamp(30px,4.4vw,64px) 0 clamp(20px,2.6vw,30px)}
-.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.22em;margin-bottom:-.22em}
 .hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:rise .9s var(--ease) forwards}
 @keyframes rise{to{transform:none}}
 .hero h1 em{font-style:normal;color:var(--or-soft)}
@@ -216,7 +219,7 @@ section{padding-block:clamp(84px,10vw,144px) 0}
 .funnel .ln.hot{stroke:#ffd9c7;stroke-opacity:.8;stroke-width:1.4}
 
 /* programme status */
-.rag{margin-top:24px;background:color-mix(in srgb,var(--fg) 3%,transparent);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.rag{align-self:start;margin-top:24px;background:color-mix(in srgb,var(--fg) 3%,transparent);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .rag .mono{color:var(--mute);display:flex;justify-content:space-between}
 .rag-bar{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0 8px}
 .rag-bar i{height:26px;border-radius:3px;background:var(--surface2);transition:background .5s}
@@ -225,6 +228,8 @@ section{padding-block:clamp(84px,10vw,144px) 0}
 .rag-bar i:nth-child(n+4){--c:var(--good)}.rag-bar i:nth-child(4){transition-delay:.55s}.rag-bar i:nth-child(5){transition-delay:.7s}.rag-bar i:nth-child(6){transition-delay:.85s}
 .rag-bar i:nth-child(7){transition-delay:1s}.rag-bar i:nth-child(8){transition-delay:1.15s}.rag-bar i:nth-child(9){transition-delay:1.3s}.rag-bar i:nth-child(10){transition-delay:1.45s}
 .rag-legend{display:flex;justify-content:space-between}
+.rag-legend span{white-space:nowrap}
+@media (max-width:600px){.rag-legend{font-size:10px}}
 .tree{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;font-size:14.5px}
 .tree .mono{color:var(--mute)}
 .dots{display:flex;flex-wrap:wrap;gap:3px}
@@ -232,7 +237,7 @@ section{padding-block:clamp(84px,10vw,144px) 0}
 .rag.in .dots i{background:var(--or)}
 
 /* GEO mock */
-.geo{border:1px solid var(--line);border-radius:10px;background:var(--page);overflow:hidden}
+.geo{align-self:start;border:1px solid var(--line);border-radius:10px;background:var(--page);overflow:hidden}
 .geo .hd{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--mute)}
 .geo .r{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px}
 .geo .r:last-child{border-bottom:0}
@@ -285,8 +290,10 @@ section{padding-block:clamp(84px,10vw,144px) 0}
 .c-grid p{color:var(--fg2);font-size:19px;max-width:48ch}
 .c-grid p+p{margin-top:12px;color:var(--mute)}
 .want{list-style:none;border-top:1px solid var(--line)}
-.want li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.want li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
 .want li .mono{color:var(--mute)}
+.want li{white-space:nowrap}.want li .mono{white-space:normal}
+.want li .mono{text-align:right}
 .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
 @media (max-width:700px){.links{grid-template-columns:1fr}}
 .links a{padding:20px 0;text-decoration:none;border-bottom:1px solid var(--line);font-size:19px;overflow-wrap:anywhere;transition:color .2s,padding .3s var(--ease)}
@@ -307,6 +314,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 .ticks{display:grid;grid-template-columns:repeat(3,1fr);color:var(--mute);margin-bottom:26px}
 .ticks span:nth-child(2){text-align:center}.ticks span:nth-child(3){text-align:right}
 .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@supports (grid-template-rows:subgrid){@media (min-width:861px){.phases{grid-template-rows:repeat(5,auto)}.phases .ph3{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:10px;align-content:start}.phases .ph3 ul{align-self:start}.phases .ph3 .out{margin-top:0}}}
 @media (max-width:900px){.phases{grid-template-columns:1fr}}
 .ph3{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px;opacity:.35;transform:translateY(10px);transition:opacity .6s,transform .6s var(--ease),border-color .3s}
 .days.in .ph3{opacity:1;transform:none}
@@ -322,6 +330,32 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 .ph3 .why{font-size:14px;color:var(--mute)}
 .ph3 .why::before{content:"↳ ";color:var(--or)}
 
+
+/* how i build */
+#build{margin-top:clamp(60px,8vw,110px)}
+.bld{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);background:var(--ink);color:var(--ink-fg);border:1px solid var(--ink-line);border-radius:12px;padding:clamp(22px,3.2vw,44px)}
+@media (max-width:860px){.bld{grid-template-columns:1fr}}
+.bld-txt>.mono{color:var(--or)}
+.bld h3{font-size:clamp(24px,2.5vw,32px);margin:12px 0 16px;line-height:1.12}
+.bld p{opacity:.85;font-size:16px;max-width:54ch}
+.bld-sub{margin:24px 0 8px;color:var(--ink-mute)}
+.bld-list{list-style:none;display:grid;gap:7px}
+.bld-list li{position:relative;padding-left:18px;font-size:15px;opacity:.92}
+.bld-list li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:2px;background:var(--or)}
+.flow{list-style:none;position:relative;display:grid;gap:12px;align-self:center;counter-reset:f}
+.flow::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:var(--ink-line)}
+.flow::after{content:"";position:absolute;left:11px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--or);box-shadow:0 0 0 5px color-mix(in srgb,var(--or) 25%,transparent);animation:flowdot 6s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes flowdot{0%{transform:translateY(0);opacity:0}6%{opacity:1}94%{opacity:1}100%{transform:translateY(var(--fh,380px));opacity:0}}
+.flow li{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:12px 14px 12px 46px;border:1px solid var(--ink-line);border-radius:10px;background:color-mix(in srgb,var(--ink-fg) 4%,transparent)}
+.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:6px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--ink);border:1px solid var(--ink-line);font:500 11px var(--mono);display:grid;place-items:center;color:var(--ink-mute)}
+.flow li .mono{grid-column:1/-1;color:var(--ink-mute);font-size:11px}
+.flow li b{font-weight:600;font-size:16px}
+.flow li small{align-self:center;opacity:.75;font-size:13.5px;text-align:right}
+.flow li.me{border-color:color-mix(in srgb,var(--or) 60%,transparent);background:color-mix(in srgb,var(--or) 14%,transparent)}
+.flow li.me::before{background:var(--or);border-color:var(--or);color:#fff}
+.flow li.me .mono{color:var(--or)}
+@media (max-width:600px){.flow li{grid-template-columns:1fr}.flow li small{text-align:left}}
+@media (prefers-reduced-motion:reduce){.flow::after{display:none}}
 /* contact portrait */
 .c-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch;margin:clamp(28px,4vw,48px) 0 44px}
 @media (max-width:860px){.c-wrap{grid-template-columns:1fr}}
@@ -360,8 +394,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     <li class="hide-m"><a href="#days">first 90 days</a></li>
     <li class="hide-m"><a href="#work">work</a></li>
     <li class="hide-m"><a href="#how">how i work</a></li>
+    <li class="hide-m"><a href="#build">how i build</a></li>
     <li class="hide-m"><a href="#background">background</a></li>
-    <li class="hide-m"><a href="#contact">contact</a></li>
+    <li><a class="cta" href="mailto:lennart.schroff@gmail.com">get in touch</a></li>
     <li><button id="theme" aria-label="Toggle dark mode">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button></li>
@@ -575,6 +610,40 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   </div>
 </section>
 
+<!-- HOW I BUILD -->
+<section id="build" class="wrap">
+  <div class="shead rv"><h2>how i build</h2><span class="mono">agents, not just prompts</span></div>
+  <div class="bld rv">
+    <div class="bld-txt">
+      <span class="mono">example · GEO Engine on GitHub</span>
+      <h3>I set AI up like a small team: clear roles, written rules, and I stay the one who decides.</h3>
+      <p>GEO Engine is built and maintained by 8 agents that run on GitHub. One proposes ideas every morning, one builds approved issues, one reviews every pull request, one resolves conflicts, one writes content every week. I read, answer in plain words and merge.</p>
+      <div class="bld-sub mono">brakes i built in</div>
+      <ul class="bld-list">
+        <li>nothing gets built without my approval</li>
+        <li>agents can't merge, only green checks reach main</li>
+        <li>no new work while 3 pull requests wait for me</li>
+        <li>a spending cap; bigger runs need my yes</li>
+      </ul>
+      <div class="bld-sub mono">my habits</div>
+      <ul class="bld-list">
+        <li>rules in writing first: one CLAUDE.md every agent follows</li>
+        <li>the cheap model where it's good enough, the strong one only for writing</li>
+        <li>change a prompt only with an evaluation before and after</li>
+      </ul>
+    </div>
+    <ol class="flow" aria-label="How a change moves through the agents">
+      <li><span class="mono">06:00 · daily</span><b>proposal agent</b><small>up to 3 ideas, each with a spec</small></li>
+      <li class="me"><span class="mono">me</span><b>"passt"</b><small>I approve what gets built</small></li>
+      <li><span class="mono">every 2 h</span><b>build agent</b><small>own branch, opens a pull request</small></li>
+      <li><span class="mono">automatic</span><b>checks</b><small>Python, JavaScript and browser tests</small></li>
+      <li><span class="mono">every pull request</span><b>review agent</b><small>what it does, risks, a recommendation</small></li>
+      <li class="me"><span class="mono">me</span><b>"merge"</b><small>only I ship to main</small></li>
+    </ol>
+  </div>
+</section>
+
+
 <!-- BACKGROUND -->
 <section id="background" class="wrap">
   <div class="shead rv"><h2>background</h2><span class="mono">munich · german native · english C1/C2</span></div>
@@ -709,6 +778,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // how i build: dot travels the whole flow
+  const flow = document.querySelector('.flow');
+  const setFh = () => flow && flow.style.setProperty('--fh', (flow.offsetHeight - 24) + 'px');
+  setFh(); addEventListener('resize', setFh);
+
   // rotating target role in the hero
   const roleEl = document.getElementById('role');
   const roles = ['chief of staff', 'founders associate', 'your startup', 'a scale-up that fits'];
@@ -757,6 +831,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     const q = hubs[(i + 1) % hubs.length];
     el('path', { class: 'edge', d: `M${p[0]} ${p[1]} Q${cx} ${cy} ${q[0]} ${q[1]}`, opacity: .35 }, svg);
   });
+  const fit = (t, max) => { const w = t.getComputedTextLength(); if (w > max) { t.setAttribute('textLength', max); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } };
   const sEls = [];
   const gEls = groups.map((g, i) => {
     const G = el('g', { class: 'g', 'data-i': i }, svg);
@@ -777,6 +852,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       el('circle', { cx: sx, cy: sy, r: 26 }, S);
       const v = el('text', { class: 'v', x: sx, y: sy + 1, 'text-anchor': 'middle' }, S); v.textContent = s[0];
       const l = el('text', { x: sx, y: sy + 13, 'text-anchor': 'middle', style: 'font-size:8.5px;opacity:.9' }, S); l.textContent = s[1];
+      fit(l, 42); fit(v, 44);
     });
     const H = el('g', { class: 'hub', tabindex: 0, role: 'button', 'aria-label': g.k }, G);
     el('circle', { cx: hx, cy: hy, r: 22 }, H);
