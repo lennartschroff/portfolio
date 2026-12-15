@@ -383,6 +383,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 .mailpop a,.mailpop button{font:500 14.5px var(--sans);text-align:left;padding:9px 10px;border-radius:7px;border:0;background:none;color:var(--fg);text-decoration:none;cursor:pointer}
 .mailpop a:hover,.mailpop button:hover{background:var(--surface2)}
 .mailpop .done{color:var(--or)}
+
+/* reference quote */
+.ref-in{position:relative;padding-left:clamp(56px,8vw,120px)}
+.ref-mark{position:absolute;left:0;top:0;font:700 clamp(90px,11vw,160px)/.8 var(--sans);color:var(--or);height:.5em;overflow:visible}
+.ref blockquote p{font-size:clamp(24px,2.9vw,38px);font-weight:500;letter-spacing:-.035em;line-height:1.18;max-width:30ch}
+.ref blockquote .ref-2{font-size:clamp(18px,1.6vw,22px);color:var(--mute);letter-spacing:-.02em;margin-top:16px;max-width:52ch}
+.ref-src{margin-top:20px;color:var(--mute)}
 /* share */
 .share{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px 30px;margin-top:40px;padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .share h3{font-size:clamp(22px,2.2vw,28px)}
@@ -537,6 +544,16 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 
   </div>
 </section>
+
+<!-- REFERENCE -->
+<section class="wrap ref rv" aria-label="From a reference letter"><div class="ref-in">
+  <span class="ref-mark" aria-hidden="true">“</span>
+  <blockquote>
+    <p>Thanks to his outstanding ability to grasp things, he immediately took in new situations and tasks completely and precisely. Even under stress he always acted with composure.</p>
+    <p class="ref-2">Our clients and business partners, too, always valued his friendly and helpful manner.</p>
+  </blockquote>
+  <p class="ref-src mono">reference letter · managing director, [bu:st] group · 2024 · translated from German</p>
+</div></section>
 
 <!-- HOW I WORK -->
 <section id="how" class="wrap">
