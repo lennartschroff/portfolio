@@ -117,6 +117,7 @@ nav ul a.cta:hover{background:var(--or);color:#fff;filter:brightness(1.08)}
 .map .hub.on circle{fill:#fff}
 .map .hub.on text.k{fill:var(--or)}
 .map .sat-n circle{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.65);stroke-width:1;transition:fill .3s}
+.map .sat-n circle.bk{fill:var(--or);stroke:none}
 .map .sat-n text{font:500 10.5px var(--mono);fill:#fff;pointer-events:none}
 .map .sat-n .v{font:700 14px var(--sans);letter-spacing:-.02em}
 .map .g{transition:opacity .35s}
@@ -805,19 +806,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   const groups = [
     { k: 'build', a: -135, cap: '<b>Build from zero.</b> A programme built from scratch, digital products with paying customers, GEO Engine.',
       sats: [['0 → 1', 'programme', 'Built a 10-month training programme for a new broadcast studio from scratch: 55 trainings, 60 key users, ~300 people ready for go-live.', 'I set up structure where there is none yet.'],
-             ['3', 'paying clients', 'Freelance alongside my master\'s: courses, websites and e-commerce, from idea to three paying clients.', 'I know what it takes before someone pays.'],
+             ['3', 'clients', 'Freelance alongside my master\'s: courses, websites and e-commerce, from idea to three paying clients.', 'I know what it takes before someone pays.'],
              ['GEO', 'engine', 'Designed and built GEO Engine myself: an AI tool that checks whether ChatGPT, Claude and Gemini mention a brand.', 'I ship working things, not only slides.']] },
     { k: 'AI',    a: -45,  cap: '<b>Make AI useful.</b> AI use case identification in 6+ promptathons, my own agents in Claude Code.',
-      sats: [['6+', 'promptathons', 'Designed and ran 6+ promptathons on AI use case identification, for insurance, industry, the public sector and pharma.', 'I find where AI pays off, not where it only looks good.'],
+      sats: [['6+', 'workshops', 'Designed and ran 6+ promptathons on AI use case identification, for insurance, industry, the public sector and pharma.', 'I find where AI pays off, not where it only looks good.'],
              ['150', 'people', 'Promptathons and workshops with 25 to 150 participants per event.', 'I can get a big room to work, not just listen.'],
              ['Claude', 'code', 'My own agents, workflows and tools, built almost entirely in Claude Code. Certified by Anthropic.', 'I build the small tools a team needs myself.']] },
     { k: 'steer', a: 45,   cap: '<b>Steer.</b> A decision board with 5 senior stakeholders and 20+ departments, a programme from red to green in three months.',
-      sats: [['20+', 'departments', 'Ran a car brand\'s decision board: 5 senior stakeholders, 20+ departments, ~100 people.', 'I keep senior people aligned and decisions moving.'],
+      sats: [['20+', 'divisions', 'Ran a car brand\'s decision board: 5 senior stakeholders, 20+ departments, ~100 people.', 'I keep senior people aligned and decisions moving.'],
              ['⅓', 'faster', '~300 technical change requests scoped in six months, turnaround about a third faster. Not an engineer by training.', 'I learn complex topics fast and make processes leaner.'],
-             ['3 mo', 'red → green', 'Took a 10-month programme from red to green in three months.', 'I spot early what is stuck and fix it.']] },
+             ['3 mo', 'red→green', 'Took a 10-month programme from red to green in three months.', 'I spot early what is stuck and fix it.']] },
     { k: 'sell',  a: 135,  cap: '<b>Sell.</b> Proposals written myself, pitches at decision-maker level, budgets from €20K to €800K, 71% win rate.',
-      sats: [['€800K', 'top budget', '15+ client projects with budgets from €20K to €800K.', 'I\'m used to talking about real money.'],
-             ['in-house', 'proposals', 'At HYVE I run acquisition on my own and write most proposals myself.', 'The proposal already shows how to solve the problem.'],
+      sats: [['€800K', 'budget', '15+ client projects with budgets from €20K to €800K.', 'I\'m used to talking about real money.'],
+             ['own', 'proposals', 'At HYVE I run acquisition on my own and write most proposals myself.', 'The proposal already shows how to solve the problem.'],
              ['71%', 'win rate', '71% pitch win rate, negotiating directly at decision-maker level.', 'People trust me with their budget.']] }
   ];
   const svg = document.getElementById('mapsvg');
@@ -831,7 +832,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     const q = hubs[(i + 1) % hubs.length];
     el('path', { class: 'edge', d: `M${p[0]} ${p[1]} Q${cx} ${cy} ${q[0]} ${q[1]}`, opacity: .35 }, svg);
   });
-  const fit = (t, max) => { const w = t.getComputedTextLength(); if (w > max) { t.setAttribute('textLength', max); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } };
   const sEls = [];
   const gEls = groups.map((g, i) => {
     const G = el('g', { class: 'g', 'data-i': i }, svg);
@@ -849,10 +849,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       el('path', { class: 'edge sat', d: `M${hx} ${hy} L${sx} ${sy}` }, G);
       const S = el('g', { class: 'sat-n float', tabindex: 0, role: 'button', 'aria-label': s[0] + ' ' + s[1], style: `animation-delay:${-(i * 3 + j) * .7}s` }, G);
       sEls.push({ S, i, j });
-      el('circle', { cx: sx, cy: sy, r: 26 }, S);
+      el('circle', { class: 'bk', cx: sx, cy: sy, r: 27 }, S);
+      el('circle', { cx: sx, cy: sy, r: 27 }, S);
       const v = el('text', { class: 'v', x: sx, y: sy + 1, 'text-anchor': 'middle' }, S); v.textContent = s[0];
-      const l = el('text', { x: sx, y: sy + 13, 'text-anchor': 'middle', style: 'font-size:8.5px;opacity:.9' }, S); l.textContent = s[1];
-      fit(l, 42); fit(v, 44);
+      const l = el('text', { x: sx, y: sy + 13, 'text-anchor': 'middle', style: 'font-size:8px;opacity:.9' }, S); l.textContent = s[1];
     });
     const H = el('g', { class: 'hub', tabindex: 0, role: 'button', 'aria-label': g.k }, G);
     el('circle', { cx: hx, cy: hy, r: 22 }, H);
