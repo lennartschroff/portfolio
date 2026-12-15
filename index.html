@@ -322,7 +322,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 .c-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:stretch;margin:clamp(28px,4vw,48px) 0 44px}
 @media (max-width:860px){.c-wrap{grid-template-columns:1fr}}
 .pic{position:relative;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:440px;margin:0;background:#fff}
-.pic .half{position:relative;background:var(--or);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px 18px}
+.pic .half{position:relative;background:var(--or) url(img/portrait-dots.webp) right top/cover no-repeat;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:16px 18px 18px}
 .pic .half::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.3px);background-size:18px 18px}
 .pic .half>*{position:relative}
 .pic .half .mono{opacity:.9}
