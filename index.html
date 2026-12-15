@@ -360,6 +360,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 @media (max-width:600px){.flow li{grid-template-columns:1fr}.flow li small{text-align:left}}
 @media (prefers-reduced-motion:reduce){.flow::after{display:none}}
 
+
+/* email chooser */
+.mailpop{position:absolute;z-index:40;width:250px;display:grid;gap:4px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--page);box-shadow:0 24px 50px -20px rgba(0,0,0,.35)}
+.mailpop[hidden]{display:none}
+.mailpop .mono{padding:6px 8px 8px;color:var(--mute);border-bottom:1px solid var(--line);margin-bottom:4px}
+.mailpop a,.mailpop button{font:500 14.5px var(--sans);text-align:left;padding:9px 10px;border-radius:7px;border:0;background:none;color:var(--fg);text-decoration:none;cursor:pointer}
+.mailpop a:hover,.mailpop button:hover{background:var(--surface2)}
+.mailpop .done{color:var(--or)}
 /* share */
 .share{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px 30px;margin-top:40px;padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .share h3{font-size:clamp(22px,2.2vw,28px)}
@@ -772,6 +780,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 
 </main>
 
+<div class="mailpop" id="mailpop" role="dialog" aria-label="Write me an email" hidden>
+  <span class="mono">lennart.schroff@gmail.com</span>
+  <button type="button" data-m="copy">copy address</button>
+  <a data-m="gmail" target="_blank" rel="noopener">open in Gmail ↗</a>
+  <a data-m="outlook" target="_blank" rel="noopener">open in Outlook ↗</a>
+  <a data-m="app">open my mail app</a>
+</div>
 <footer><div class="wrap mono">
   <span>lennart schroff · munich · 2026</span>
   <a href="#top">back to top ↑</a>
@@ -852,6 +867,35 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     else if (h.includes('/geo-engine/')) track('click-demo', 'opened GEO Engine demo');
     else if (h.includes('github.com')) track('click-github', 'opened GitHub');
   });
+
+
+  // email: let people pick Gmail, Outlook or their mail app instead of whatever their system opens
+  const MAIL = 'lennart.schroff@gmail.com', SUBJ = 'Hi Lennart';
+  const pop = document.getElementById('mailpop');
+  pop.querySelector('[data-m="gmail"]').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + MAIL + '&su=' + encodeURIComponent(SUBJ);
+  pop.querySelector('[data-m="outlook"]').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + MAIL + '&subject=' + encodeURIComponent(SUBJ);
+  pop.querySelector('[data-m="app"]').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(SUBJ);
+  const closePop = () => { pop.hidden = true; };
+  document.querySelectorAll('a[href^="mailto:' + MAIL + '"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const r = a.getBoundingClientRect();
+    pop.hidden = false;
+    const w = pop.offsetWidth;
+    pop.style.left = Math.max(12, Math.min(r.left + scrollX, scrollX + innerWidth - w - 12)) + 'px';
+    pop.style.top = (r.bottom + scrollY + 8) + 'px';
+    pop.querySelector('button').focus();
+  }));
+  pop.querySelector('[data-m="copy"]').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(MAIL); b.textContent = 'copied ✓'; b.classList.add('done'); }
+    catch { b.textContent = MAIL; }
+    track('copy-email', 'copied email address');
+    setTimeout(() => { b.textContent = 'copy address'; b.classList.remove('done'); }, 2000);
+  });
+  pop.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { track('email-' + a.dataset.m, 'email via ' + a.dataset.m); setTimeout(closePop, 100); }));
+  document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('a[href^="mailto:' + MAIL + '"]')) closePop(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+  addEventListener('scroll', () => { if (!pop.hidden && !pop.matches(':focus-within')) closePop(); }, { passive: true });
 
   // share
   const PAGE = 'https://lennartschroff.github.io/portfolio/';
