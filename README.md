@@ -4,9 +4,9 @@ Personal site of Lennart Schroff: plain HTML and CSS, no build step.
 
 - `index.html`: the whole page (styles and script inline)
 - `favicon.svg`: tab icon
-- `resume.pdf`: add the current CV here; the page links to it
+- `resume.pdf`: CV for download, without home address and phone number
 
-Add `resume.pdf` before publishing; the page links to it.
+
 
 ## Publish with GitHub Pages
 Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
