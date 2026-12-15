@@ -286,7 +286,7 @@ section{padding-block:clamp(84px,10vw,144px) 0}
 
 /* contact */
 .contact{padding-bottom:40px}
-.contact h2{font-size:clamp(66px,13vw,200px);letter-spacing:-.065em;line-height:.84}
+.contact h2{font-size:clamp(56px,7.4vw,112px);letter-spacing:-.055em;line-height:.9;white-space:nowrap}
 .contact h2 span{color:var(--or)}
 .c-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin:30px 0 40px;align-items:end}
 @media (max-width:860px){.c-grid{grid-template-columns:1fr}}
@@ -361,7 +361,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 @media (prefers-reduced-motion:reduce){.flow::after{display:none}}
 /* contact portrait */
 .c-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch;margin:clamp(28px,4vw,48px) 0 44px}
-@media (max-width:860px){.c-wrap{grid-template-columns:1fr}}
+@media (max-width:860px){.c-wrap{grid-template-columns:1fr}.c-wrap .c-grid{order:-1}}
 .pic{position:relative;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:520px;margin:0;background:#fff}
 .pic .half{position:relative;background:var(--or) url(img/portrait-dots.webp) right top/cover no-repeat;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:16px 18px 18px}
 .pic .half::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.3px);background-size:18px 18px}
@@ -375,7 +375,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 .pic::after{content:"";position:absolute;left:50%;top:0;width:3px;margin-left:-1.5px;height:100%;background:#fff;transform:scaleY(0);transform-origin:top;transition:transform 1s cubic-bezier(.2,.7,.2,1) .3s}
 .pic.in::after,.rv.in .pic::after,html:not(.js) .pic::after{transform:scaleY(1)}
 @media (max-width:600px){.pic{min-height:600px}.pic .ncv{font-size:12.5px}.pic .half b{font-size:15px}}
-.c-wrap .c-grid{margin:0;grid-template-columns:1fr;align-content:end}
+.c-wrap .c-grid{margin:0;grid-template-columns:1fr;align-content:space-between;gap:28px}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -718,7 +718,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 
 <!-- CONTACT -->
 <section id="contact" class="wrap contact">
-  <h2 class="rv">let's<br>talk<span>.</span></h2>
   <div class="c-wrap rv">
     <figure class="pic"><div class="half"><span class="mono">not on the cv</span><ul class="ncv">
       <li>road bike &amp; hiking</li>
@@ -728,6 +727,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       <li>shared goal, everyone carries a part. no elbows.</li>
     </ul><b>half the picture.<br>the rest in person.</b></div><img src="img/portrait.webp" alt="Portrait of Lennart Schroff, half of the face shown" width="428" height="760" loading="lazy"></figure>
   <div class="c-grid">
+    <h2>let's talk<span>.</span></h2>
     <div>
       <p>I've spent the last years on client projects that I handed over at the end. Next I want to help build one company and shape how it works.</p>
       <p>If you're a founder looking for someone who can sell, build and steer early on, I'd be glad to talk.</p>
