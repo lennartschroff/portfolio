@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lennart Schroff | Innovation &amp; AI consultant</title>
-<meta name="claude:search" content="A one-page personal portfolio aimed at startup founders: a bold orange hero with an interactive map of skills and proof points, four capability cards, a first-90-days plan, an animated flow of the AI agents behind a side project, three case studies with animated visuals, a career timeline and a contact section with a half photo, half dot-drawn portrait. Visitors hover the map, scroll through the work and can switch between light and dark mode. Similar to a personal website or online CV.">
+<meta name="claude:search" content="A one-page personal portfolio aimed at startup founders: a bold orange hero with an interactive map of skills and proof points, a first-90-days plan, three case studies with animated visuals, an animated flow of the AI agents behind a side project, a career timeline and a contact section with a half photo, half dot-drawn portrait. Visitors hover the map, scroll through the work and can switch between light and dark mode. Similar to a personal website or online CV.">
 <meta name="description" content="Lennart Schroff, innovation and AI consultant in Munich, looking for a chief of staff or founders associate role from January 2027: sales with a 71% win rate, programmes built from scratch, AI use case identification and tools built with Claude Code.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lennart Schroff | In the room while it's still being decided">
@@ -128,6 +128,16 @@ nav ul a.cta:hover{background:var(--or);color:#fff;filter:brightness(1.08)}
 .map .float{animation:bob 9s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translate(0,-4px)}}
 #mapsvg{margin-top:10px}
+.map-chips{display:none}
+@media (max-width:600px){
+  .map{display:flex;flex-direction:column}
+  .map>.mono{order:0}.map #mapsvg{order:1}.map .map-tabs{order:2}.map .map-chips{order:3}.map .map-cap{order:4;margin-top:14px}
+  .map .hint-d{display:none}
+  .map-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+  .map-chips button{font:500 12px var(--mono);color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:8px 6px;min-height:52px;cursor:pointer;line-height:1.25}
+  .map-chips button b{display:block;font:700 16px var(--sans);letter-spacing:-.02em}
+  .map-chips button.on{background:#fff;color:var(--or);border-color:#fff}
+}
 .map-cap{margin-top:6px;font-size:15px;line-height:1.4;opacity:.95}
 .map-cap b{font-weight:600}
 .map-cap .mean{display:block;margin-top:6px;font:500 13px var(--mono);opacity:.95}
@@ -252,7 +262,7 @@ section{padding-block:clamp(84px,10vw,144px) 0}
 .pill.a{color:var(--or);border-color:var(--or)}
 
 /* principles */
-.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.princ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 @media (max-width:860px){.princ{grid-template-columns:1fr}}
 .cell{position:relative;border-top:2px solid var(--fg);padding-top:18px}
 .cell .mono{color:var(--or)}
@@ -334,8 +344,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 .ph3 .why::before{content:"↳ ";color:var(--or)}
 
 
+.certline{margin-top:22px;color:var(--mute);line-height:1.8}
+.certline b{color:var(--or);font-weight:500;margin-right:8px}
 /* how i build */
-#build{margin-top:clamp(60px,8vw,110px)}
+.bld-h{margin:clamp(40px,5vw,64px) 0 18px;border-top:2px solid var(--fg);padding-top:16px;max-width:60ch}
+.bld-h .mono{color:var(--or)}
+.bld-h h3{font-size:clamp(22px,2.2vw,28px);margin:10px 0 8px}
+.bld-h p{color:var(--mute)}
 .bld{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);background:var(--ink);color:var(--ink-fg);border:1px solid var(--ink-line);border-radius:12px;padding:clamp(22px,3.2vw,44px)}
 @media (max-width:860px){.bld{grid-template-columns:1fr}}
 .bld-txt>.mono{color:var(--or)}
@@ -405,17 +420,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 </style>
 </head>
 <body>
-<a class="skip" href="#bring">Skip to content</a>
+<a class="skip" href="#work">Skip to content</a>
 <div id="progress"></div>
 
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="Lennart Schroff, back to top">ls<i>.</i></a>
   <ul>
-    <li class="hide-m"><a href="#bring">what i bring</a></li>
-    <li class="hide-m"><a href="#days">first 90 days</a></li>
     <li class="hide-m"><a href="#work">work</a></li>
     <li class="hide-m"><a href="#how">how i work</a></li>
-    <li class="hide-m"><a href="#build">how i build</a></li>
+    <li class="hide-m"><a href="#days">first 90 days</a></li>
     <li class="hide-m"><a href="#background">background</a></li>
     <li><a class="cta" href="mailto:lennart.schroff@gmail.com">get in touch</a></li>
     <li><button id="theme" aria-label="Toggle dark mode">
@@ -442,16 +455,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
         </h1>
         <p class="lede">I'd rather join a company early than once the playbook is written. In <b>15+ client projects</b> I've sold the work, set up structure where there was none, made AI useful for teams and built my own tools with Claude Code. Now I want to do that for one company and stay.</p>
         <div class="btns">
-          <a class="btn" href="#bring">what i bring ↓</a>
+          <a class="btn" href="#work">selected work ↓</a>
           <a class="btn ghost" href="#contact">get in touch</a>
           <a class="btn ghost" href="resume.pdf">résumé (PDF) ↗</a>
         </div>
       </div>
       <div class="map" id="map">
-        <div class="mono"><span>fig. 1 · what an early team gets</span><span>tap a point for details</span></div>
+        <div class="mono"><span>fig. 1 · what an early team gets</span><span class="hint-d">tap a point for details</span></div>
         <svg id="mapsvg" viewBox="0 0 420 380" role="img" aria-label="Map of four capabilities, each linked to proof points: build, AI, steer and sell"></svg>
         <div class="map-cap" id="mapcap" aria-live="polite"></div>
         <div class="map-tabs" id="maptabs"></div>
+        <div class="map-chips" id="mapchips"></div>
       </div>
     </div>
     <div class="kpis">
@@ -461,102 +475,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     </div>
   </div>
 </header>
-
-<!-- WHAT I BRING -->
-<section id="bring" class="wrap">
-  <div class="shead rv"><h2>what i bring</h2><span class="mono">four things an early team needs</span></div>
-  <div class="caps">
-
-
-    <article class="cap rv">
-      <div class="cap-top"><span class="mono">01 · build</span><strong>0 → 1<small>from scratch</small></strong></div>
-      <h3>i build things from zero</h3>
-      <p>What I enjoy most is shaping how things work and building them from scratch, also when nobody has defined the roles yet.</p>
-      <ul class="proof">
-        <li>A 10-month programme built from scratch: red to green in three months, ~300 people ready for go-live</li>
-        <li>Digital products from idea to three paying customers, alongside my master's</li>
-        <li>GEO Engine, a working AI tool I designed and built myself</li>
-      </ul>
-    </article>
-
-    <article class="cap rv" style="transition-delay:.06s">
-      <div class="cap-top"><span class="mono">02 · AI</span><strong data-count="150">150<small>people at one promptathon</small></strong></div>
-      <h3>i make AI useful for teams</h3>
-      <p>I find where AI actually helps in a business, then get people to use it. And I use it myself every day: my own agents, workflows and tools, built almost entirely in Claude Code.</p>
-      <ul class="proof">
-        <li>6+ promptathons and workshops on AI use case identification, 25–150 participants</li>
-        <li>Certified: AI Fluency and Claude Code 101 (Anthropic)</li>
-      </ul>
-    </article>
-
-    <article class="cap rv">
-      <div class="cap-top"><span class="mono">03 · steer</span><strong>⅓<small>faster turnaround</small></strong></div>
-      <h3>i keep big rooms on course</h3>
-      <p>I keep many people moving in the same direction: senior stakeholders, departments and project teams of 2 to 12 people that I usually put together myself.</p>
-      <ul class="proof">
-        <li>Led a car brand's decision board: 5 senior stakeholders, 20+ departments, ~100 people</li>
-        <li>~300 technical change requests scoped. I'm not an engineer by training, I learn fast</li>
-      </ul>
-    </article>
-
-
-    <article class="cap rv" style="transition-delay:.06s">
-      <div class="cap-top"><span class="mono">04 · sell</span><strong data-count="71" data-suffix="%">71%<small>pitch win rate</small></strong></div>
-      <h3>i can sell what we build</h3>
-      <p>At HYVE I run acquisition on my own and write most proposals myself. Selling, for me, is the same work as consulting: understand the problem well enough that the proposal already shows how to solve it.</p>
-      <div class="flowline"><span>listen</span><i>→</i><span>proposal</span><i>→</i><span>pitch</span><i>→</i><span>deliver</span></div>
-      <ul class="proof">
-        <li>Budgets from €20K to €800K</li>
-        <li>Negotiating directly at decision-maker level</li>
-      </ul>
-    </article>
-  </div>
-</section>
-
-<!-- FIRST 90 DAYS -->
-<section id="days" class="wrap">
-  <div class="shead rv"><h2>my first 90 days</h2><span class="mono">as your chief of staff</span></div>
-  <div class="days rv">
-    <p class="intro">A chief of staff takes things off the founder's desk and makes sure the important ones actually happen. This is how I'd start.</p>
-    <div class="track"><b></b></div>
-    <div class="ticks mono"><span>day 1</span><span>day 45</span><span>day 90</span></div>
-    <div class="phases">
-      <div class="ph3">
-        <span class="mono">days 1–30 · listen</span>
-        <h3>understand how the company really runs</h3>
-        <ul>
-          <li>Talk to everyone, sit in on meetings, follow a deal and a release from start to finish</li>
-          <li>Find out what the goals are and where things get stuck</li>
-          <li>List what's on the founder's desk that someone else could own</li>
-        </ul>
-        <p class="why">Like starting every client project with the problem underneath the request</p>
-        <p class="out"><b>output</b>a one-page map of priorities, owners and open loops</p>
-      </div>
-      <div class="ph3">
-        <span class="mono">days 31–60 · structure</span>
-        <h3>set up the operating rhythm</h3>
-        <ul>
-          <li>A weekly cadence for priorities, decisions and follow-ups</li>
-          <li>Short, honest reporting that shows what is red before it's too late</li>
-          <li>Take over the first projects that have been waiting for an owner</li>
-        </ul>
-        <p class="why">Like the decision board I ran with 5 senior stakeholders and 20+ departments</p>
-        <p class="out"><b>output</b>fewer loose ends, decisions that stick</p>
-      </div>
-      <div class="ph3">
-        <span class="mono">days 61–90 · own &amp; build</span>
-        <h3>own projects and automate the routine</h3>
-        <ul>
-          <li>Run cross-functional projects end to end, from hiring support to a customer launch</li>
-          <li>Prepare updates for the team, investors and the board</li>
-          <li>Build agents and workflows in Claude Code for recurring work</li>
-        </ul>
-        <p class="why">Like taking a programme from red to green and building GEO Engine myself</p>
-        <p class="out"><b>output</b>more founder time for product, customers and fundraising</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- WORK -->
 <section id="work" class="wrap">
@@ -622,19 +540,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 
 <!-- HOW I WORK -->
 <section id="how" class="wrap">
-  <div class="shead rv"><h2>how i work</h2><span class="mono">three habits</span></div>
+  <div class="shead rv"><h2>how i work</h2><span class="mono">two habits, one setup</span></div>
   <p class="lead-q rv">The first request is rarely the real one. <em>"We need an AI training"</em> often means a team that doesn't yet know where AI would actually help.</p>
   <div class="princ">
     <div class="cell rv"><span class="mono">01</span><h3>find the problem underneath</h3><p>Before I write a proposal or plan a workshop, I want to know who decides, what has been tried and where it gets stuck.</p></div>
     <div class="cell rv" style="transition-delay:.06s"><span class="mono">02</span><h3>structure first, then speed</h3><p>Roles, a plan and honest reporting come first. Then a project can move fast, even one that nobody has set up before.</p></div>
-    <div class="cell rv" style="transition-delay:.12s"><span class="mono">03</span><h3>build it, don't just advise</h3><p>If a tool would help, I build it. Most of my workflows and agents run on Claude Code.</p></div>
   </div>
-</section>
 
-<!-- HOW I BUILD -->
-<section id="build" class="wrap">
-  <div class="shead rv"><h2>how i build</h2><span class="mono">agents, not just prompts</span></div>
-  <div class="bld rv">
+<div class="bld-h rv"><span class="mono">03</span><h3>build it, don't just advise</h3><p>If a tool would help, I build it. Here is how I run AI agents on my own product.</p></div>
+  <div class="bld rv" id="build">
     <div class="bld-txt">
       <span class="mono">example · GEO Engine on GitHub</span>
       <h3>I set AI up like a small team: clear roles, written rules, and I stay the one who decides.</h3>
@@ -665,9 +579,54 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 </section>
 
 
+<!-- FIRST 90 DAYS -->
+<section id="days" class="wrap">
+  <div class="shead rv"><h2>my first 90 days</h2><span class="mono">as your chief of staff</span></div>
+  <div class="days rv">
+    <p class="intro">A chief of staff takes things off the founder's desk and makes sure the important ones actually happen. This is how I'd start.</p>
+    <div class="track"><b></b></div>
+    <div class="ticks mono"><span>day 1</span><span>day 45</span><span>day 90</span></div>
+    <div class="phases">
+      <div class="ph3">
+        <span class="mono">days 1–30 · listen</span>
+        <h3>understand how the company really runs</h3>
+        <ul>
+          <li>Talk to everyone, sit in on meetings, follow a deal and a release from start to finish</li>
+          <li>Find out what the goals are and where things get stuck</li>
+          <li>List what's on the founder's desk that someone else could own</li>
+        </ul>
+        <p class="why">Like starting every client project with the problem underneath the request</p>
+        <p class="out"><b>output</b>a one-page map of priorities, owners and open loops</p>
+      </div>
+      <div class="ph3">
+        <span class="mono">days 31–60 · structure</span>
+        <h3>set up the operating rhythm</h3>
+        <ul>
+          <li>A weekly cadence for priorities, decisions and follow-ups</li>
+          <li>Short, honest reporting that shows what is red before it's too late</li>
+          <li>Take over the first projects that have been waiting for an owner</li>
+        </ul>
+        <p class="why">Like the decision board I ran with 5 senior stakeholders and 20+ departments</p>
+        <p class="out"><b>output</b>fewer loose ends, decisions that stick</p>
+      </div>
+      <div class="ph3">
+        <span class="mono">days 61–90 · own &amp; build</span>
+        <h3>own projects and automate the routine</h3>
+        <ul>
+          <li>Run cross-functional projects end to end, from hiring support to a customer launch</li>
+          <li>Prepare updates for the team, investors and the board</li>
+          <li>Build agents and workflows in Claude Code for recurring work</li>
+        </ul>
+        <p class="why">Like taking a programme from red to green and building GEO Engine myself</p>
+        <p class="out"><b>output</b>more founder time for product, customers and fundraising</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- BACKGROUND -->
 <section id="background" class="wrap">
-  <div class="shead rv"><h2>background</h2><span class="mono">munich · german native · english C1/C2</span></div>
+  <div class="shead rv"><h2>background</h2><span class="mono">munich · german native · english C1/C2 · spanish basic</span></div>
   <div class="tl rv">
     <div class="row now">
       <span class="mono">Apr 2024 – now</span>
@@ -700,38 +659,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
       <p>Focus on marketing, exchange year 2018–2019 at Oxford Brookes. Thesis: distribution and communication strategies of fashion companies and their effect on consumer behaviour.</p>
     </div>
   </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" class="wrap">
-  <div class="shead rv"><h2>toolkit</h2><span class="mono">skills · certificates · education</span></div>
-  <div class="three">
-    <div class="rv">
-      <h3>what i work with</h3>
-      <div class="chips">
-        <span class="hot">Claude Code</span><span class="hot">AI use case identification</span><span class="hot">sales &amp; proposals</span><span class="hot">programme management</span>
-        <span>innovation strategy</span><span>stakeholder management</span><span>change management</span><span>agile methods</span><span>workshop facilitation</span>
-        <span>Claude</span><span>ChatGPT</span><span>Salesforce</span><span>MS Project</span><span>Jira</span><span>Notion</span><span>Miro</span><span>Figma</span>
-      </div>
-      <h3 class="sub-h">languages</h3>
-      <div class="chips"><span>German · native</span><span>English · C1/C2</span><span>Spanish · basic</span></div>
-    </div>
-    <div class="rv" style="transition-delay:.06s">
-      <h3>certificates</h3>
-      <ul class="certs">
-        <li>AI Fluency: Framework &amp; Foundations<span class="mono">Anthropic · 2025</span></li>
-        <li>Claude Code 101<span class="mono">Anthropic</span></li>
-        <li>Introduction to Responsible AI<span class="mono">Google · badge</span></li>
-      </ul>
-    </div>
-    <div class="rv" style="transition-delay:.12s">
-      <h3>education</h3>
-      <ul class="certs">
-        <li>M.A. Digital Entrepreneurship<span class="mono">OTH Regensburg · 2021–2023 · 1.4</span></li>
-        <li>B.A. European Business, double degree<span class="mono">OTH Regensburg &amp; Oxford Brookes · 2017–2021 · 1.8 / 1.5</span></li>
-      </ul>
-    </div>
-  </div>
+  <p class="certline rv mono"><b>certified</b> AI Fluency: Framework &amp; Foundations (Anthropic, 2025) · Claude Code 101 (Anthropic) · Introduction to Responsible AI (Google)</p>
 </section>
 
 <!-- CONTACT -->
@@ -998,6 +926,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 
   const map = document.getElementById('map');
   const cap = document.getElementById('mapcap');
+  const chips = document.getElementById('mapchips');
   const tabs = document.getElementById('maptabs');
   const tabBtns = groups.map((g, i) => {
     const b = document.createElement('button');
@@ -1014,10 +943,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
     tabBtns.forEach((b, j) => b.classList.toggle('on', j === i));
     sEls.forEach(x => x.S.classList.remove('sel'));
     cap.innerHTML = groups[i].cap;
+    chips.innerHTML = '';
+    groups[i].sats.forEach((d, j) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.innerHTML = '<b>' + d[0] + '</b>' + d[1];
+      b.addEventListener('click', () => { stop(); showSat(i, j); });
+      chips.appendChild(b);
+    });
   }
   function showSat(i, j) {
     show(i);
     sEls.forEach(x => x.S.classList.toggle('sel', x.i === i && x.j === j));
+    [...chips.children].forEach((b, k) => b.classList.toggle('on', k === j));
     const d = groups[i].sats[j];
     cap.innerHTML = '<b>' + d[0] + ' ' + d[1] + '.</b> ' + d[2] + '<span class="mean">→ ' + d[3] + '</span>';
   }
